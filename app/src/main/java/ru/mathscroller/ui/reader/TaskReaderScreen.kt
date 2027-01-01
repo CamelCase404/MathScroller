@@ -1,10 +1,16 @@
 package ru.mathscroller.ui.reader
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerSnapDistance
@@ -12,8 +18,13 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -31,6 +42,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun TaskReaderScreen(
     viewModel: TaskReaderViewModel,
     snackbarHostState: SnackbarHostState,
+    onOpenStats: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val colorScheme = MaterialTheme.colorScheme
@@ -62,10 +75,11 @@ fun TaskReaderScreen(
                         pagerState = pagerState,
                         onEvent = viewModel::onEvent,
                     )
-                    PositionIndicator(
+                    TopOverlay(
                         currentIndex = pagerState.currentPage,
                         total = state.cards.size,
-                        modifier = Modifier.align(Alignment.TopCenter),
+                        onOpenStats = onOpenStats,
+                        onOpenSettings = onOpenSettings,
                     )
                 }
             }
@@ -89,13 +103,64 @@ private fun ReaderPager(
         state = pagerState,
         // Снап максимум на одну страницу: за один свайп не пролистываются три задания.
         flingBehavior = PagerDefaults.flingBehavior(pagerState, PagerSnapDistance.atMost(1)),
-        contentPadding = PaddingValues(top = 40.dp, bottom = 16.dp),
+        contentPadding = PaddingValues(top = 56.dp, bottom = 16.dp),
         beyondViewportPageCount = 1,
     ) { page ->
         TaskCard(
             card = cards[page],
             onEvent = onEvent,
         )
+    }
+}
+
+/** Верхняя строка поверх листалки: статистика — слева, позиция — по центру, настройки — справа. */
+@Composable
+private fun TopOverlay(
+    currentIndex: Int,
+    total: Int,
+    onOpenStats: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onOpenStats) {
+            Icon(
+                imageVector = Icons.Outlined.Insights,
+                contentDescription = "Статистика",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            AnimatedContent(
+                targetState = currentIndex,
+                transitionSpec = {
+                    // Направление слайда зависит от того, куда свайпнули.
+                    if (targetState > initialState) {
+                        slideInVertically { it } togetherWith slideOutVertically { -it }
+                    } else {
+                        slideInVertically { -it } togetherWith slideOutVertically { it }
+                    }
+                },
+                label = "position-indicator",
+            ) { index ->
+                PositionIndicator(
+                    currentIndex = index,
+                    total = total,
+                )
+            }
+        }
+        IconButton(onClick = onOpenSettings) {
+            Icon(
+                imageVector = Icons.Outlined.Settings,
+                contentDescription = "Настройки",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

@@ -4,7 +4,11 @@ import android.content.Context
 import ru.mathscroller.BuildConfig
 import ru.mathscroller.data.fipi.HtmlFipiRepository
 import ru.mathscroller.data.mock.MockFipiRepository
+import ru.mathscroller.data.settings.DataStoreSettingsStore
+import ru.mathscroller.data.stats.DataStoreStatsRepository
 import ru.mathscroller.domain.repository.FipiRepository
+import ru.mathscroller.domain.repository.StatsRepository
+import ru.mathscroller.ui.settings.SettingsStore
 
 /**
  * Ручной DI-контейнер. Источник данных заменяется флагом [BuildConfig.USE_LIVE_PARSER]
@@ -20,6 +24,14 @@ class AppContainer(context: Context) {
                 context.assets.open(TASKS_ASSET).bufferedReader().use { it.readText() }
             }
         }
+    }
+
+    val statsRepository: StatsRepository by lazy {
+        DataStoreStatsRepository(context)
+    }
+
+    val settingsStore: SettingsStore by lazy {
+        DataStoreSettingsStore(context)
     }
 
     private companion object {

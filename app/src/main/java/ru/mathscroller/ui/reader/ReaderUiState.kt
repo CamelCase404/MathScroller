@@ -22,7 +22,6 @@ data class TaskCardUi(
 
 data class TaskCardState(
     val taskId: String,
-    val answerInput: String = "",
     val selectedChoiceId: String? = null,
     val checkState: CheckState = CheckState.Idle,
 )
@@ -33,17 +32,20 @@ sealed interface CheckState {
     data class Verified(val result: AnswerCheckResult) : CheckState
 }
 
-/** Действия пользователя: UI → ViewModel. */
+/**
+ * Действия пользователя: UI → ViewModel.
+ *
+ * Ввод текста ответа намеренно НЕ проходит через ViewModel: каждое нажатие клавиши
+ * роняло StateFlow и перерисовывало экран (лагали при наборе). Поле ответа живёт
+ * в локальном rememberSaveable-состоянии карточки и передаётся одним событием
+ * [CheckClicked] в момент проверки.
+ */
 sealed interface ReaderEvent {
-    data class AnswerChanged(val taskId: String, val value: String) : ReaderEvent
     data class ChoiceSelected(val taskId: String, val choiceId: String) : ReaderEvent
-    data class CheckClicked(val taskId: String) : ReaderEvent
+    data class CheckClicked(val taskId: String, val textAnswer: String) : ReaderEvent
 }
 
 /** Одноразовые эффекты: только Snackbar, никаких Toast. */
 sealed interface ReaderUiEvent {
     data class ShowSnackbar(val message: String) : ReaderUiEvent
 }
-
-/** Итоговый ответ для отправки в репозиторий: выбранный вариант или введённый текст. */
-fun TaskCardState.resolvedAnswer(): String = selectedChoiceId ?: answerInput

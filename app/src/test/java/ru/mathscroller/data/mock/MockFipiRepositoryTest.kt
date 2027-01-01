@@ -47,6 +47,17 @@ class MockFipiRepositoryTest {
             "answerType": "SHORT",
             "choices": [],
             "referenceAnswer": "0.6"
+          },
+          {
+            "id": "t4",
+            "number": 8,
+            "condition": "Найдите значение выражения.",
+            "kesCode": "5.1.2.3",
+            "topicTitle": "Дроби",
+            "topicExplanation": "Смешанные числа.",
+            "answerType": "SHORT",
+            "choices": [],
+            "referenceAnswer": "1 1/2"
           }
         ]
     """.trimIndent()
@@ -56,7 +67,7 @@ class MockFipiRepositoryTest {
         val repository = MockFipiRepository { sampleJson }
         val tasks = repository.fetchTasks()
 
-        assertEquals(3, tasks.size)
+        assertEquals(4, tasks.size)
         assertEquals("t1", tasks[0].id)
         assertEquals(AnswerType.SHORT, tasks[0].answerType)
         assertEquals(3, tasks[1].choices.size)
@@ -78,6 +89,24 @@ class MockFipiRepositoryTest {
         val result = repository.checkAnswer("t3", "0,6")
 
         assertEquals(AnswerCheckResult.Correct, result)
+    }
+
+    @Test
+    fun `fraction matches decimal reference`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val result = repository.checkAnswer("t3", "3/5")
+
+        assertEquals(AnswerCheckResult.Correct, result)
+    }
+
+    @Test
+    fun `mixed number answer matches in any format`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+
+        assertEquals(AnswerCheckResult.Correct, repository.checkAnswer("t4", "1.5"))
+        assertEquals(AnswerCheckResult.Correct, repository.checkAnswer("t4", "1,5"))
+        assertEquals(AnswerCheckResult.Correct, repository.checkAnswer("t4", "3/2"))
+        assertTrue(repository.checkAnswer("t4", "1 2/3") is AnswerCheckResult.Wrong)
     }
 
     @Test

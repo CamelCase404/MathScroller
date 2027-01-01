@@ -4,18 +4,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.mathscroller.di.AppContainer
 import ru.mathscroller.domain.model.AnswerCheckResult
+import ru.mathscroller.domain.model.AnswerType
 import ru.mathscroller.domain.repository.FipiRepository
+import ru.mathscroller.domain.repository.StatsRepository
 
-class TaskReaderViewModel(private val repository: FipiRepository) : ViewModel() {
+class TaskReaderViewModel(
+    private val repository: FipiRepository,
+    private val statsRepository: StatsRepository,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow<ReaderUiState>(ReaderUiState.Loading)
     val uiState: StateFlow<ReaderUiState> = _uiState.asStateFlow()
@@ -29,15 +34,11 @@ class TaskReaderViewModel(private val repository: FipiRepository) : ViewModel() 
 
     fun onEvent(event: ReaderEvent) {
         when (event) {
-            is ReaderEvent.AnswerChanged -> updateCard(event.taskId) {
-                it.copy(answerInput = event.value)
-            }
-
             is ReaderEvent.ChoiceSelected -> updateCard(event.taskId) {
                 it.copy(selectedChoiceId = event.choiceId)
             }
 
-            is ReaderEvent.CheckClicked -> checkAnswer(event.taskId)
+            is ReaderEvent.CheckClicked -> checkAnswer(event.taskId, event.textAnswer)
         }
     }
 
@@ -66,8 +67,15 @@ class TaskReaderViewModel(private val repository: FipiRepository) : ViewModel() 
         }
     }
 
-    private fun checkAnswer(taskId: String) {
-        val rawAnswer = currentCard(taskId)?.state?.resolvedAnswer().orEmpty()
+    private fun checkAnswer(taskId: String, textAnswer: String) {
+        val card = currentCard(taskId) ?: return
+        // Для MULTIPLE ответ — выбранный вариант (живёт в состоянии ViewModel),
+        // для SHORT — текст из локального поля ввода.
+        val rawAnswer = if (card.task.answerType == AnswerType.MULTIPLE) {
+            card.state.selectedChoiceId.orEmpty()
+        } else {
+            textAnswer
+        }
         if (rawAnswer.isBlank()) return
 
         updateCard(taskId) { it.copy(checkState = CheckState.Checking) }
@@ -83,9 +91,15 @@ class TaskReaderViewModel(private val repository: FipiRepository) : ViewModel() 
                 )
             updateCard(taskId) { it.copy(checkState = checkState) }
 
-            val failure = (checkState as? CheckState.Verified)?.result as? AnswerCheckResult.Failure
-            if (failure != null) {
-                _uiEvents.tryEmit(ReaderUiEvent.ShowSnackbar(failure.message))
+            val result = (checkState as? CheckState.Verified)?.result
+            when (result) {
+                is AnswerCheckResult.Correct -> statsRepository.recordCheck(taskId, correct = true)
+                is AnswerCheckResult.Wrong -> statsRepository.recordCheck(taskId, correct = false)
+                // Failure — сбой сети/проверки: в статистику не идёт.
+                else -> Unit
+            }
+            if (result is AnswerCheckResult.Failure) {
+                _uiEvents.tryEmit(ReaderUiEvent.ShowSnackbar(result.message))
             }
         }
     }
@@ -118,6 +132,6 @@ class TaskReaderViewModelFactory(private val container: AppContainer) : ViewMode
         }
 
         @Suppress("UNCHECKED_CAST")
-        return TaskReaderViewModel(container.fipiRepository) as T
+        return TaskReaderViewModel(container.fipiRepository, container.statsRepository) as T
     }
 }

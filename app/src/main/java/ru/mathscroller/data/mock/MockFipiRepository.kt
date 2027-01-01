@@ -5,6 +5,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import ru.mathscroller.domain.answer.AnswerParser
 import ru.mathscroller.domain.model.AnswerCheckResult
 import ru.mathscroller.domain.model.AnswerType
 import ru.mathscroller.domain.model.ChoiceOption
@@ -52,8 +53,7 @@ class MockFipiRepository(
         val task = fetchTasks().firstOrNull { it.id == taskId }
             ?: return AnswerCheckResult.Failure("Задание не найдено: $taskId")
 
-        val normalized = normalize(rawAnswer)
-        return if (normalized.isNotEmpty() && normalized == normalize(task.referenceAnswer)) {
+        return if (AnswerParser.answersMatch(rawAnswer, task.referenceAnswer)) {
             AnswerCheckResult.Correct
         } else {
             AnswerCheckResult.Wrong()
@@ -64,9 +64,6 @@ class MockFipiRepository(
         val raw = tasksJsonProvider()
         return json.decodeFromString<List<TaskDto>>(raw).map { it.toDomain() }
     }
-
-    private fun normalize(value: String): String =
-        value.trim().replace(',', '.').lowercase()
 
     private fun TaskDto.toDomain() = Task(
         id = id,

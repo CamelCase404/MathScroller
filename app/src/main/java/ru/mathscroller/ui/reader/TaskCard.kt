@@ -10,6 +10,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,13 +32,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,7 +56,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
+import coil3.compose.AsyncImagePainter
+import coil3.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import ru.mathscroller.domain.model.AnswerCheckResult
@@ -95,12 +104,12 @@ fun TaskCard(
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetaChip(
-                    text = "Задание ${task.number}",
+                    text = "КЭС ${task.kesCode}",
                     containerColor = colorScheme.surface,
                     contentColor = colorScheme.onSurfaceVariant,
                 )
                 MetaChip(
-                    text = "КЭС ${task.kesCode}",
+                    text = "Банк ФИПИ",
                     containerColor = colorScheme.surface,
                     contentColor = colorScheme.onSurfaceVariant,
                 )
@@ -117,14 +126,10 @@ fun TaskCard(
 
             task.conditionImage?.let { imageName ->
                 Spacer(Modifier.height(12.dp))
-                AsyncImage(
-                    model = "file:///android_asset/images/$imageName",
-                    contentDescription = "Изображение к заданию ${task.number}",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .height(160.dp)
-                        .clip(shapes.medium),
+                ConditionImage(
+                    imageName = imageName,
+                    taskNumber = task.number,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
 
@@ -155,7 +160,86 @@ fun TaskCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * Изображение условия с явными состояниями: Coil-загрузка показывается спиннером,
+ * ошибка — плашкой (раньше при сбое оставалось пустое место, и было непонятно,
+ * загрузилась картинка или нет).
+ */
+@Composable
+private fun ConditionImage(
+    imageName: String,
+    taskNumber: Int,
+    modifier: Modifier = Modifier,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val shapes = MaterialTheme.shapes
+    val painter = rememberAsyncImagePainter(model = "file:///android_asset/images/$imageName")
+    // painter.state — StateFlow<AsyncImagePainter.State>, подписываемся через collectAsState.
+    val state by painter.state.collectAsState()
+
+    when (state) {
+        is AsyncImagePainter.State.Error -> {
+            Surface(
+                modifier = modifier.height(96.dp),
+                shape = shapes.medium,
+                color = colorScheme.errorContainer,
+                contentColor = colorScheme.onErrorContainer,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                ) {
+                    Text(text = "!", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Изображение к заданию $taskNumber не загрузилось",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+
+        is AsyncImagePainter.State.Empty,
+        is AsyncImagePainter.State.Loading,
+        -> {
+            Box(
+                modifier = modifier
+                    .height(160.dp)
+                    .clip(shapes.medium),
+                contentAlignment = Alignment.Center,
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    color = colorScheme.onSurfaceVariant,
+                    strokeWidth = 2.dp,
+                )
+            }
+        }
+
+        else -> {
+            Image(
+                painter = painter,
+                contentDescription = "Изображение к заданию $taskNumber",
+                contentScale = ContentScale.Fit,
+                modifier = modifier
+                    .heightIn(max = 220.dp)
+                    .clip(shapes.medium),
+            )
+        }
+    }
+}
+
+/**
+ * Область ответа.
+ *
+ * Текст ввода живёт в локальном rememberSaveable, а не в StateFlow ViewModel:
+ * раньше каждое нажатие клавиши роняло состояние экрана и вызывало перерисовку
+ * карточек — набор дроби «1/2» лагал. В ViewModel ответ уходит одним событием
+ * при нажатии «Проверить».
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AnswerArea(
     task: Task,
@@ -165,18 +249,23 @@ private fun AnswerArea(
     val colorScheme = MaterialTheme.colorScheme
     val shapes = MaterialTheme.shapes
     val isChecking = state.checkState is CheckState.Checking
-    val hasAnswer = state.answerInput.isNotBlank() || state.selectedChoiceId != null
+    var answerInput by rememberSaveable(task.id) { mutableStateOf("") }
+    val hasAnswer = (state.selectedChoiceId ?: answerInput).isNotBlank()
 
     when (task.answerType) {
         AnswerType.SHORT -> OutlinedTextField(
-            value = state.answerInput,
-            onValueChange = { onEvent(ReaderEvent.AnswerChanged(task.id, it)) },
+            value = answerInput,
+            onValueChange = { answerInput = it },
             modifier = Modifier.fillMaxWidth(),
             label = { Text("Ответ") },
+            supportingText = {
+                Text("Дробь — 1/2 · смешанное число — 1 1/2 · десятичная — 0,5")
+            },
             textStyle = AnswerTypography,
             singleLine = true,
             keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Decimal,
+                // Полная клавиатура: на цифровой нет удобного «/» и пробела для дробей.
+                keyboardType = KeyboardType.Text,
                 imeAction = ImeAction.Done,
             ),
         )
@@ -220,7 +309,7 @@ private fun AnswerArea(
     // Единственное место с primary: акцентное действие «Проверить».
     Box(contentAlignment = Alignment.Center) {
         Button(
-            onClick = { onEvent(ReaderEvent.CheckClicked(task.id)) },
+            onClick = { onEvent(ReaderEvent.CheckClicked(task.id, answerInput)) },
             enabled = hasAnswer && !isChecking,
             modifier = Modifier.fillMaxWidth(),
         ) {
