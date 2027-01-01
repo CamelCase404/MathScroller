@@ -1,0 +1,402 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:2:1-26:12
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:2:1-26:12
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:2:1-26:12
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ff5d16c2cebf4e5313e9308cec6827c6/transformed/material3-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2933698991da356594628727e59fd5dd/transformed/material3/AndroidManifest.xml:17:1-22:12
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/deb751e1b051b6f458f55d1445dc7bf8/transformed/coil-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2536c12874ed4796fc085ad1aaae4417/transformed/coil-compose-core/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f3c5908f4e10c980e8f565043ae59d88/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8e44c5387e974099d3f499bede690805/transformed/foundation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0461f1f505dbe8681b427550d9c0c74d/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a519eddf71daf764a33d15f272a2595/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/217e255b205b2040c430e143d21c74c6/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/f2b5c52f0288bfcd4fc104a7b0b61265/transformed/material-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/296a029dec41776a32ce69ffbcade6e4/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/281803a00557c9c209b43495fd2307d2/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/ae20c003148e01ef13da64e42c2ae2dd/transformed/foundation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df19f0a1360aaf974582ec1401ba45d8/transformed/ui-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e255debeb72b4d8834284355ec037555/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/6aafb0db703bfbdf133820e7b4548f43/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/42eabb46e0dde565ab9fd7153c99b2fe/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/b8f5d0ff8cd0029802ea1e8b73223c3f/transformed/ui/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1d62a40780f547988d5059eeb231991a/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/dae8de295c6ad9990d9237f04b5512ce/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fd9fff8958ed052aa97c18ceb596a4c3/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c14586de58de485f15520411b903a770/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/146eb6f2d62bf7c02f4365922e9c7e08/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1951f49bc2c209b8cdd1ef22e184373a/transformed/ui-tooling-preview/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5236a7c57441e2b09b15368b7a3de62a/transformed/ui-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f8e8dc4e4884e634dadea91b348916b3/transformed/navigationevent-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7da321b89870a1dd9b1bb522923cc824/transformed/navigationevent/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/00d9202fee2162d3cc3628efdf2cee57/transformed/runtime-annotation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/7767ea39826c35310d9718c271688c88/transformed/runtime-retain/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.autofill:autofill:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/a92d511d468b2a4e39ddd118f56e1c5f/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window-core-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0cf46b6bc03d5411f79da61d730660b1/transformed/window-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.graphics:graphics-path:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a246ca9d4f447a8d029c5bcdb77f90a/transformed/graphics-path-1.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8ae7b60ae9183ac0d735d1b057f923a8/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/4b41826bb4ebf4b4b68352a55429f0c6/transformed/coil/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e4a95e74cffe10c03db5d1b3e9d43777/transformed/coil-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df09e46117dc8748d505b967a278d38a/transformed/graphics-shapes/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-ktx:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5b3549c6ca0e05a74c6d41dd8b698fbd/transformed/core-ktx-1.19.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /home/camelcase/.gradle/caches/9.9.4/transforms/91a94aa422ed444130f16bada909c6bb/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7b6ec389557ab8d6cd4f8365b33d0445/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7ca26c3c6efbcf6d2a2da10e3b5a61c0/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/4b5a78c6a53e31443d323c83c48c42aa/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/45d8247423c8bf8841e9db8bca1d66df/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d2e2412cf93e9f2df77561b50dff33b8/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/cf3bc7f21adec4b16fd4ea5786d500f9/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e5bdc7fecf3bc00c61ab2953224f76f4/transformed/lifecycle-runtime/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d74c4cf64bb0777936abc5e75b2a2332/transformed/lifecycle-viewmodel/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e13c9dbad781c7e929682ec100895913/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fef1bc1e79781d7b97631494779b9521/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c4eb5d5e27fb2ae3d0dbb0e25889f8d4/transformed/savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2c0aef792808fb1b1590a89090a39ec8/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f5a424257fd64bc0f31e03ee5f64f28b/transformed/savedstate-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1c85e55f419d82c6eebc36bd129f1f2b/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/6746f9d03fca1f76b19ac21fb5c31561/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b2a8f29a2459538b36651c33fc15e4fe/transformed/lifecycle-runtime-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5a01bdb678b8384578fbaa81a0a8b35e/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /home/camelcase/.gradle/caches/9.9.4/transforms/6121d6a1895ac815c4114eeed4914e43/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d71c5cdbeb352d84e141d9672e744be5/transformed/ui/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/0a62013625b1a94877539e4d1047e6d5/transformed/activity-ktx-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/28418e768369986fe6fed044ee23b3c0/transformed/activity-1.13.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/3b6e7d802c279dfb27d7834feac4d459/transformed/activity-compose-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d0a7de986521462018c2e6214dc53f7a/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b912e49f365c79a6f8001c8ce9461732/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c3209e67f3975738d4582f371e08dfbb/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ac8b7a74b033f98b148d83aec0e60daa/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e9969b508b0b6eea9c69e596d8689baf/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5df59ee01b2194d37e9be809118b787d/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /home/camelcase/.gradle/caches/9.9.4/transforms/3a8cc96b36716ed9768479eba36c62ac/transformed/exifinterface-1.4.2/AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:4:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:5:22-76
+application
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:7:5-24:19
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:7:5-24:19
+MERGED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c3209e67f3975738d4582f371e08dfbb/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c3209e67f3975738d4582f371e08dfbb/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:12:9-35
+	android:label
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:11:9-41
+	android:icon
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:10:9-43
+	android:allowBackup
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:9:9-36
+	android:theme
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:13:9-50
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:8:9-48
+activity#ru.mathscroller.MainActivity
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:15:9-23:20
+	android:windowSoftInputMode
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:18:13-55
+	android:exported
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:17:13-36
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:16:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:19:13-22:29
+action#android.intent.action.MAIN
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:20:17-69
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:20:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:21:17-77
+	android:name
+		ADDED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml:21:27-74
+uses-sdk
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ff5d16c2cebf4e5313e9308cec6827c6/transformed/material3-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ff5d16c2cebf4e5313e9308cec6827c6/transformed/material3-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2933698991da356594628727e59fd5dd/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2933698991da356594628727e59fd5dd/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/deb751e1b051b6f458f55d1445dc7bf8/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/deb751e1b051b6f458f55d1445dc7bf8/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2536c12874ed4796fc085ad1aaae4417/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2536c12874ed4796fc085ad1aaae4417/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f3c5908f4e10c980e8f565043ae59d88/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f3c5908f4e10c980e8f565043ae59d88/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8e44c5387e974099d3f499bede690805/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8e44c5387e974099d3f499bede690805/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0461f1f505dbe8681b427550d9c0c74d/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0461f1f505dbe8681b427550d9c0c74d/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a519eddf71daf764a33d15f272a2595/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a519eddf71daf764a33d15f272a2595/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/217e255b205b2040c430e143d21c74c6/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/217e255b205b2040c430e143d21c74c6/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/f2b5c52f0288bfcd4fc104a7b0b61265/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/f2b5c52f0288bfcd4fc104a7b0b61265/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/296a029dec41776a32ce69ffbcade6e4/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/296a029dec41776a32ce69ffbcade6e4/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/281803a00557c9c209b43495fd2307d2/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/281803a00557c9c209b43495fd2307d2/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/ae20c003148e01ef13da64e42c2ae2dd/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/ae20c003148e01ef13da64e42c2ae2dd/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df19f0a1360aaf974582ec1401ba45d8/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df19f0a1360aaf974582ec1401ba45d8/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e255debeb72b4d8834284355ec037555/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e255debeb72b4d8834284355ec037555/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/6aafb0db703bfbdf133820e7b4548f43/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/6aafb0db703bfbdf133820e7b4548f43/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/42eabb46e0dde565ab9fd7153c99b2fe/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/42eabb46e0dde565ab9fd7153c99b2fe/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/b8f5d0ff8cd0029802ea1e8b73223c3f/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/b8f5d0ff8cd0029802ea1e8b73223c3f/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1d62a40780f547988d5059eeb231991a/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1d62a40780f547988d5059eeb231991a/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/dae8de295c6ad9990d9237f04b5512ce/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/dae8de295c6ad9990d9237f04b5512ce/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fd9fff8958ed052aa97c18ceb596a4c3/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fd9fff8958ed052aa97c18ceb596a4c3/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c14586de58de485f15520411b903a770/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c14586de58de485f15520411b903a770/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/146eb6f2d62bf7c02f4365922e9c7e08/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/146eb6f2d62bf7c02f4365922e9c7e08/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1951f49bc2c209b8cdd1ef22e184373a/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1951f49bc2c209b8cdd1ef22e184373a/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5236a7c57441e2b09b15368b7a3de62a/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5236a7c57441e2b09b15368b7a3de62a/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f8e8dc4e4884e634dadea91b348916b3/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f8e8dc4e4884e634dadea91b348916b3/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7da321b89870a1dd9b1bb522923cc824/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7da321b89870a1dd9b1bb522923cc824/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/00d9202fee2162d3cc3628efdf2cee57/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/00d9202fee2162d3cc3628efdf2cee57/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/7767ea39826c35310d9718c271688c88/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/7767ea39826c35310d9718c271688c88/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/a92d511d468b2a4e39ddd118f56e1c5f/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/a92d511d468b2a4e39ddd118f56e1c5f/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window-core-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0cf46b6bc03d5411f79da61d730660b1/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window-core-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/0cf46b6bc03d5411f79da61d730660b1/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.graphics:graphics-path:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a246ca9d4f447a8d029c5bcdb77f90a/transformed/graphics-path-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/1a246ca9d4f447a8d029c5bcdb77f90a/transformed/graphics-path-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8ae7b60ae9183ac0d735d1b057f923a8/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/8ae7b60ae9183ac0d735d1b057f923a8/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/4b41826bb4ebf4b4b68352a55429f0c6/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/4b41826bb4ebf4b4b68352a55429f0c6/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e4a95e74cffe10c03db5d1b3e9d43777/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e4a95e74cffe10c03db5d1b3e9d43777/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df09e46117dc8748d505b967a278d38a/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/df09e46117dc8748d505b967a278d38a/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5b3549c6ca0e05a74c6d41dd8b698fbd/transformed/core-ktx-1.19.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5b3549c6ca0e05a74c6d41dd8b698fbd/transformed/core-ktx-1.19.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /home/camelcase/.gradle/caches/9.9.4/transforms/91a94aa422ed444130f16bada909c6bb/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /home/camelcase/.gradle/caches/9.9.4/transforms/91a94aa422ed444130f16bada909c6bb/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7b6ec389557ab8d6cd4f8365b33d0445/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7b6ec389557ab8d6cd4f8365b33d0445/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7ca26c3c6efbcf6d2a2da10e3b5a61c0/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/camelcase/.gradle/caches/9.9.4/transforms/7ca26c3c6efbcf6d2a2da10e3b5a61c0/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/4b5a78c6a53e31443d323c83c48c42aa/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/4b5a78c6a53e31443d323c83c48c42aa/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/45d8247423c8bf8841e9db8bca1d66df/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/45d8247423c8bf8841e9db8bca1d66df/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d2e2412cf93e9f2df77561b50dff33b8/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d2e2412cf93e9f2df77561b50dff33b8/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/cf3bc7f21adec4b16fd4ea5786d500f9/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /home/camelcase/.gradle/caches/9.9.4/transforms/cf3bc7f21adec4b16fd4ea5786d500f9/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e5bdc7fecf3bc00c61ab2953224f76f4/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e5bdc7fecf3bc00c61ab2953224f76f4/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d74c4cf64bb0777936abc5e75b2a2332/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d74c4cf64bb0777936abc5e75b2a2332/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e13c9dbad781c7e929682ec100895913/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/e13c9dbad781c7e929682ec100895913/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fef1bc1e79781d7b97631494779b9521/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/fef1bc1e79781d7b97631494779b9521/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c4eb5d5e27fb2ae3d0dbb0e25889f8d4/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c4eb5d5e27fb2ae3d0dbb0e25889f8d4/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2c0aef792808fb1b1590a89090a39ec8/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/2c0aef792808fb1b1590a89090a39ec8/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f5a424257fd64bc0f31e03ee5f64f28b/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/f5a424257fd64bc0f31e03ee5f64f28b/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1c85e55f419d82c6eebc36bd129f1f2b/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/1c85e55f419d82c6eebc36bd129f1f2b/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/6746f9d03fca1f76b19ac21fb5c31561/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/6746f9d03fca1f76b19ac21fb5c31561/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b2a8f29a2459538b36651c33fc15e4fe/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b2a8f29a2459538b36651c33fc15e4fe/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5a01bdb678b8384578fbaa81a0a8b35e/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/5a01bdb678b8384578fbaa81a0a8b35e/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /home/camelcase/.gradle/caches/9.9.4/transforms/6121d6a1895ac815c4114eeed4914e43/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /home/camelcase/.gradle/caches/9.9.4/transforms/6121d6a1895ac815c4114eeed4914e43/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d71c5cdbeb352d84e141d9672e744be5/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/d71c5cdbeb352d84e141d9672e744be5/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/0a62013625b1a94877539e4d1047e6d5/transformed/activity-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/0a62013625b1a94877539e4d1047e6d5/transformed/activity-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/28418e768369986fe6fed044ee23b3c0/transformed/activity-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/28418e768369986fe6fed044ee23b3c0/transformed/activity-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/3b6e7d802c279dfb27d7834feac4d459/transformed/activity-compose-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.13.1] /home/camelcase/.gradle/caches/9.9.4/transforms/3b6e7d802c279dfb27d7834feac4d459/transformed/activity-compose-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d0a7de986521462018c2e6214dc53f7a/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/d0a7de986521462018c2e6214dc53f7a/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b912e49f365c79a6f8001c8ce9461732/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/b912e49f365c79a6f8001c8ce9461732/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c3209e67f3975738d4582f371e08dfbb/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/c3209e67f3975738d4582f371e08dfbb/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ac8b7a74b033f98b148d83aec0e60daa/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/ac8b7a74b033f98b148d83aec0e60daa/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e9969b508b0b6eea9c69e596d8689baf/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/camelcase/.gradle/caches/9.9.4/transforms/e9969b508b0b6eea9c69e596d8689baf/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5df59ee01b2194d37e9be809118b787d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/camelcase/.gradle/caches/9.9.4/transforms/5df59ee01b2194d37e9be809118b787d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /home/camelcase/.gradle/caches/9.9.4/transforms/3a8cc96b36716ed9768479eba36c62ac/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /home/camelcase/.gradle/caches/9.9.4/transforms/3a8cc96b36716ed9768479eba36c62ac/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/camelcase/Projects/MathScroller/app/src/main/AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/camelcase/.gradle/caches/9.9.4/transforms/152690d29bac32d01971aaaf1d41e268/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /home/camelcase/.gradle/caches/9.9.4/transforms/623717c82961ae26560d3fc8b6520761/transformed/emoji2-1.7.0/AndroidManifest.xml:30:17-75
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /home/camelcase/.gradle/caches/9.9.4/transforms/814293fcac3f165573969ffa94491701/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:23:9-81
+permission#ru.mathscroller.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:26:22-94
+uses-permission#ru.mathscroller.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.19.0] /home/camelcase/.gradle/caches/9.9.4/transforms/c8d45648c59739d905cd9143c2aa00cc/transformed/core-1.19.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /home/camelcase/.gradle/caches/9.9.4/transforms/2fa46c40e0b501bca533dae915cd4fde/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /home/camelcase/.gradle/caches/9.9.4/transforms/322370163e448f04acb5d0ee5b87afec/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92

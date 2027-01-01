@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "ru.mathscroller.app-release-40:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "ru.mathscroller.app-main-41:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "ru.mathscroller.app-release-40:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "ru.mathscroller.app-main-41:/drawable/ic_launcher_foreground.xml"
+    }
+]

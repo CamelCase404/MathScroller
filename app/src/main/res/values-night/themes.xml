@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.MathScroller" parent="android:Theme.Material.NoActionBar" />
+</resources>

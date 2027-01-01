@@ -1,0 +1,4 @@
+#Fri Jan 01 21:25:16 MSK 2027
+base.0=/home/camelcase/Projects/MathScroller/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

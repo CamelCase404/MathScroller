@@ -1,0 +1,98 @@
+package ru.mathscroller.data.mock
+
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import ru.mathscroller.domain.model.AnswerCheckResult
+import ru.mathscroller.domain.model.AnswerType
+
+class MockFipiRepositoryTest {
+
+    private val sampleJson = """
+        [
+          {
+            "id": "t1",
+            "number": 1,
+            "condition": "Вычислите \\( 2 + 2 \\).",
+            "kesCode": "2.2.1.8",
+            "topicTitle": "Арифметические действия",
+            "topicExplanation": "Сложение и вычитание дробей.",
+            "answerType": "SHORT",
+            "choices": [],
+            "referenceAnswer": "4"
+          },
+          {
+            "id": "t2",
+            "number": 9,
+            "condition": "Укажите значение выражения.",
+            "kesCode": "3.2.1.6",
+            "topicTitle": "Квадратные корни",
+            "topicExplanation": "Извлечение квадратного корня.",
+            "answerType": "MULTIPLE",
+            "choices": [
+              {"id": "1", "label": "19"},
+              {"id": "2", "label": "21"},
+              {"id": "3", "label": "24"}
+            ],
+            "referenceAnswer": "2"
+          },
+          {
+            "id": "t3",
+            "number": 7,
+            "condition": "Найдите значение выражения.",
+            "kesCode": "6.2.2.5",
+            "topicTitle": "Тригонометрия",
+            "topicExplanation": "Основное тригонометрическое тождество.",
+            "answerType": "SHORT",
+            "choices": [],
+            "referenceAnswer": "0.6"
+          }
+        ]
+    """.trimIndent()
+
+    @Test
+    fun `parses tasks from json`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val tasks = repository.fetchTasks()
+
+        assertEquals(3, tasks.size)
+        assertEquals("t1", tasks[0].id)
+        assertEquals(AnswerType.SHORT, tasks[0].answerType)
+        assertEquals(3, tasks[1].choices.size)
+        assertEquals("21", tasks[1].choices[1].label)
+        assertEquals("fig-none", tasks[0].conditionImage ?: "fig-none")
+    }
+
+    @Test
+    fun `correct answer is accepted`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val result = repository.checkAnswer("t1", " 4 ")
+
+        assertEquals(AnswerCheckResult.Correct, result)
+    }
+
+    @Test
+    fun `decimal comma is normalized`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val result = repository.checkAnswer("t3", "0,6")
+
+        assertEquals(AnswerCheckResult.Correct, result)
+    }
+
+    @Test
+    fun `wrong answer is rejected`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val result = repository.checkAnswer("t1", "5")
+
+        assertTrue(result is AnswerCheckResult.Wrong)
+    }
+
+    @Test
+    fun `unknown task yields failure`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val result = repository.checkAnswer("nope", "4")
+
+        assertTrue(result is AnswerCheckResult.Failure)
+    }
+}
