@@ -1,8 +1,0 @@
-ru.mathscroller.app-pngs-0 /home/camelcase/Projects/MathScroller/app/build/generated/res/pngs/debug
-ru.mathscroller.app-updated_navigation_xml-1 /home/camelcase/Projects/MathScroller/app/build/generated/updated_navigation_xml/debug
-ru.mathscroller.app-packageDebugResources-2 /home/camelcase/Projects/MathScroller/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-ru.mathscroller.app-packageDebugResources-3 /home/camelcase/Projects/MathScroller/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-ru.mathscroller.app-debug-4 /home/camelcase/Projects/MathScroller/app/build/intermediates/merged_res/debug/mergeDebugResources
-ru.mathscroller.app-debug-5 /home/camelcase/Projects/MathScroller/app/src/debug/res
-ru.mathscroller.app-main-6 /home/camelcase/Projects/MathScroller/app/src/main/res
-gradleHome-0 /home/camelcase/.gradle

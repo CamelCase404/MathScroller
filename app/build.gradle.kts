@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -8,6 +10,25 @@ android {
     namespace = "ru.mathscroller"
     compileSdk = 37
     compileSdkMinor = 2
+
+    // Подпись релиза: keystore (release.jks) и пароли лежат вне git —
+    // release.jks в корне репозитория, RELEASE_* ключи в local.properties.
+    // Если keystore отсутствует, release собирается без подписи.
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    val releaseKeystore = rootProject.file("release.jks")
+    signingConfigs {
+        if (releaseKeystore.exists() && localProperties.getProperty("RELEASE_STORE_PASSWORD") != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")
+                keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")
+                keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
 
     defaultConfig {
         applicationId = "ru.mathscroller"
@@ -22,6 +43,7 @@ android {
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

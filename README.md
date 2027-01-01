@@ -1,7 +1,42 @@
-# MathScroller
+<div align="center">
 
-TikTok-подобная вертикальная листалка заданий ЕГЭ по профильной математике.
-Kotlin · Jetpack Compose · Material 3 (Expressive) · UDF/MVI.
+# 📐 MathScroller
+
+**Вертикальная листалка заданий ЕГЭ по профильной математике — в стиле TikTok.**
+
+Листаешь задачи свайпом, проверяешь ответ, читаешь разъяснение.
+Формулы рендерятся офлайн через KaTeX, всё работает без интернета.
+
+[![Release](https://img.shields.io/github/v/release/CamelCase404/MathScroller?style=flat-square&color=brightgreen)](https://github.com/CamelCase404/MathScroller/releases)
+![Downloads](https://img.shields.io/github/downloads/CamelCase404/MathScroller/total?style=flat-square)
+![minSdk](https://img.shields.io/badge/minSdk-26%20%28Android%208.0%29-brightgreen?style=flat-square&logo=android)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin)
+![Compose](https://img.shields.io/badge/Jetpack%20Compose-M3%20Expressive-4285F4?style=flat-square&logo=jetpackcompose)
+
+### [⬇️ Скачать APK — v0.1.0 (~2.4 МБ)](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.1.0.apk)
+
+[Все релизы](https://github.com/CamelCase404/MathScroller/releases) · [Инструкция по установке](#установка)
+
+</div>
+
+---
+
+## Установка
+
+1. Скачайте [MathScroller-v0.1.0.apk](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.1.0.apk) (кнопка выше).
+2. Откройте файл на телефоне. Если система спросит разрешение — **«Установить из неизвестных источников»** → разрешите для браузера/файлового менеджера.
+3. Готово — приложение работает полностью офлайн.
+
+> Требуется Android 8.0+ (minSdk 26). Сборка подписана (APK Signature Scheme v2).
+
+## Что умеет
+
+- 📱 **Вертикальный pager** — за один свайп не больше одного задания (TikTok-жест).
+- ✅ **Проверка ответа** — числовой ввод и выбор варианта; нормализация запятой/пробелов/регистра.
+- 📖 **Разъяснение темы** — раскрывается свайпом вверх по ручке карточки (жест, не таймер).
+- 🧮 **Формулы** — KaTeX v0.19.8 прямо в приложении (`assets/katex`), ноль сетевых запросов.
+- 🎨 **Material You** — динамические цвета на Android 12+, строгая типографика M3, spring-анимации.
+- 📦 **10 демо-заданий** профильного уровня из `assets/tasks.json` (LaTeX, КЭС, картинки).
 
 ## Стек
 
@@ -92,33 +127,32 @@ ege.fipi.ru отдаёт задания через AJAX, а формулы ча�
 с рисунком). Для `AnswerType.MULTIPLE` `referenceAnswer` содержит id варианта.
 Mock-проверка ответа нормализует ввод (пробелы, десятичная запятая, регистр).
 
-## Сборка и запуск
+## Сборка из исходников
 
 Требуется JDK 17+ и Android SDK (платформа `android-37.2`, build-tools 37.0.0):
 
 ```bash
 ./gradlew assembleDebug         # APK: app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease       # R8 + shrinkResources: app/build/outputs/apk/release/app-release-unsigned.apk
+./gradlew assembleRelease       # R8 + shrinkResources + подпись: app/build/outputs/apk/release/app-release.apk
 ./gradlew testDebugUnitTest     # юнит-тесты (репозиторий + ViewModel)
 ./gradlew installDebug          # установка на подключённое устройство/эмулятор
 ```
 
-`local.properties` содержит `sdk.dir` (в .gitignore).
+`local.properties` содержит `sdk.dir` и пароли подписи (в .gitignore).
+Подпись релиза: `release.jks` в корне репозитория (тоже в .gitignore),
+alias и пароли — ключи `RELEASE_*` в `local.properties`. Без `release.jks`
+сборка release собирается без подписи.
 
 ## Тесты
 
 - `MockFipiRepositoryTest` — парсинг JSON, проверка/отклонение ответа,
-  нормализация десятичной запятой, неизвестное задание.
+  нормализация запятой, неизвестное задание.
 - `TaskReaderViewModelTest` — Loading→Content, Error при сбое загрузки,
   обновление состояния карточки, пустой ответ не отправляется,
   полный цикл проверки, выбор варианта.
 
-## Известные ограничения / следующие шаги
+## Дорожная карта
 
-1. `HtmlFipiRepository` — скелет: нужен разбор AJAX-разметки банка ФИПИ и
-   интеграция `solve.php` (реализация за TODO-метками).
-2. UI-прогон на устройстве не выполнялся (в окружении нет эмулялятора/KVM).
-3. При росте проекта ручной DI (`AppContainer`) заменяется на Hilt — точка
-   связки одна (`TaskReaderViewModelFactory`).
-4. Release-сборка собирается с R8 и `shrinkResources` (~2.4 МБ без подписи);
-   подпись релиза (`signingConfig`) не настроена.
+1. `HtmlFipiRepository` — живой парсер банка ФИПИ (разбор AJAX-разметки + `solve.php`, реализация за TODO-метками).
+2. Подпись релиза — ✅ готово (с v0.1.0).
+3. При росте проекта ручной DI (`AppContainer`) заменяется на Hilt — точка связки одна (`TaskReaderViewModelFactory`).
