@@ -13,7 +13,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-M3%20Expressive-4285F4?style=flat-square&logo=jetpackcompose)
 
-### [⬇️ Скачать APK — v0.1.0 (~2.4 МБ)](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.1.0.apk)
+### [⬇️ Скачать APK — v0.2.0 (~2.6 МБ)](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.2.0.apk)
 
 [Все релизы](https://github.com/CamelCase404/MathScroller/releases) · [Инструкция по установке](#установка)
 
@@ -23,7 +23,7 @@
 
 ## Установка
 
-1. Скачайте [MathScroller-v0.1.0.apk](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.1.0.apk) (кнопка выше).
+1. Скачайте [MathScroller-v0.2.0.apk](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.2.0.apk) (кнопка выше).
 2. Откройте файл на телефоне. Если система спросит разрешение — **«Установить из неизвестных источников»** → разрешите для браузера/файлового менеджера.
 3. Готово — приложение работает полностью офлайн.
 
@@ -32,8 +32,11 @@
 ## Что умеет
 
 - 📱 **Вертикальный pager** — за один свайп не больше одного задания (TikTok-жест).
-- ✅ **Проверка ответа** — числовой ввод и выбор варианта; нормализация запятой/пробелов/регистра.
+- ✅ **Проверка ответа** — числовой ввод и выбор варианта; нормализация запятой/пробелов/регистра; дроби («1/2») и смешанные числа («1 1/2») сравниваются численно.
 - 📖 **Разъяснение темы** — раскрывается свайпом вверх по ручке карточки (жест, не таймер).
+- 👤 **Профиль** — аватар с инициалом, имя и статистика занятий; нижняя навигация «Задания» / «Профиль».
+- 📊 **Статистика** — решено/точность/стрик/рекорд и прогресс по темам; сохраняется между запусками (DataStore).
+- 🎛 **Настройки** — светлая/тёмная тема, динамические цвета Material You, пресеты акцентов.
 - 🧮 **Формулы** — KaTeX v0.19.8 прямо в приложении (`assets/katex`), ноль сетевых запросов.
 - 🎨 **Material You** — динамические цвета на Android 12+, строгая типографика M3, spring-анимации.
 - 📦 **10 демо-заданий** профильного уровня из `assets/tasks.json` (LaTeX, КЭС, картинки).
@@ -54,20 +57,29 @@
 ## Архитектура
 
 ```
-domain/          модели (Task, AnswerCheckResult, AnswerType) + интерфейс FipiRepository
+domain/          модели (Task, StudyStats, AnswerCheckResult, AnswerType) + интерфейс FipiRepository
+                 разбор ответа (AnswerParser: дроби, смешанные числа, запятая)
 data/
   mock/          MockFipiRepository — задания из assets/tasks.json (демо-источник)
   fipi/          HtmlFipiRepository — скелет парсинга ege.fipi.ru/bank/ + solve.php
+  stats/         DataStoreStatsRepository — статистика занятий (DataStore «study_stats»)
+  profile/       DataStoreProfileRepository — имя пользователя (DataStore «user_profile»)
+  settings/      DataStoreSettingsStore — настройки оформления (DataStore «app_settings»)
 di/              AppContainer — ручная DI-контейнер; выбор источника через BuildConfig.USE_LIVE_PARSER
 ui/
-  theme/         Color (dynamic + fallback), Type (шкала M3), Motion (AppMotion), Theme
+  theme/         Color (dynamic + fallback + пресеты акцентов), Type (шкала M3), Motion (AppMotion), Theme
   reader/        ReaderUiState (sealed), TaskReaderViewModel, TaskReaderScreen, TaskCard
   reader/components/  KatexView — рендер формул
+  profile/       ProfileViewModel, ProfileScreen — аватар, имя, статистика по темам
+  settings/      SettingsStore, SettingsSheet — тема, динамические цвета, акцент
 ```
 
 **UDF/MVI:** UI не имеет мутабельных полей. `TaskReaderViewModel` отдаёт
 `StateFlow<ReaderUiState>` (`Loading | Content | Error`) и одноразовые события
 (`SharedFlow<ReaderUiEvent>` → Snackbar). Действия пользователя — sealed `ReaderEvent`.
+Нижняя навигация (`NavigationBar`) переключает вкладки «Задания» и «Профиль»;
+состояние вкладок (позиция pager'а, введённый ответ) сохраняется через
+`rememberSaveableStateHolder`, поэтому переключение табов ничего не сбрасывает.
 
 **FipiRepository** — единственная точка контакта с источником данных:
 
@@ -147,12 +159,18 @@ alias и пароли — ключи `RELEASE_*` в `local.properties`. Без `
 
 - `MockFipiRepositoryTest` — парсинг JSON, проверка/отклонение ответа,
   нормализация запятой, неизвестное задание.
+- `AnswerParserTest` — целые, десятичные (запятая/точка), дроби, смешанные
+  числа, некорректный ввод, численное сравнение.
+- `StudyStatsTest` — логика стрика (тот же день, подряд, пропуск), точность.
 - `TaskReaderViewModelTest` — Loading→Content, Error при сбое загрузки,
   обновление состояния карточки, пустой ответ не отправляется,
-  полный цикл проверки, выбор варианта.
+  полный цикл проверки, выбор варианта, запись в статистику.
+- `ProfileViewModelTest` — агрегация статистики по темам, сброс прогресса,
+  сохранение имени.
 
 ## Дорожная карта
 
 1. `HtmlFipiRepository` — живой парсер банка ФИПИ (разбор AJAX-разметки + `solve.php`, реализация за TODO-метками).
 2. Подпись релиза — ✅ готово (с v0.1.0).
-3. При росте проекта ручной DI (`AppContainer`) заменяется на Hilt — точка связки одна (`TaskReaderViewModelFactory`).
+3. Профиль: аватар и имя — ✅ готово (v0.2.0). Дальше — достижения и бейджи за серии.
+4. При росте проекта ручной DI (`AppContainer`) заменяется на Hilt — точек связки несколько (`TaskReaderViewModelFactory`, `ProfileViewModelFactory`).

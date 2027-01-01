@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -19,16 +18,12 @@ import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,50 +33,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
+/**
+ * Экран-листалка заданий. Внешний Scaffold (нижняя навигация и Snackbar) живёт
+ * в MainActivity — здесь только контент листалки и верхняя панель поверх неё.
+ */
 @Composable
 fun TaskReaderScreen(
     viewModel: TaskReaderViewModel,
-    snackbarHostState: SnackbarHostState,
-    onOpenStats: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val colorScheme = MaterialTheme.colorScheme
 
     val pagerState = rememberPagerState(pageCount = {
         (uiState as? ReaderUiState.Content)?.cards?.size ?: 0
     })
 
-    Scaffold(
-        containerColor = colorScheme.background,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            when (val state = uiState) {
-                ReaderUiState.Loading -> LoadingContent()
+    Box(modifier = Modifier.fillMaxSize()) {
+        when (val state = uiState) {
+            ReaderUiState.Loading -> LoadingContent()
 
-                is ReaderUiState.Error -> ErrorContent(
-                    message = state.message,
-                    onRetry = viewModel::retry,
+            is ReaderUiState.Error -> ErrorContent(
+                message = state.message,
+                onRetry = viewModel::retry,
+            )
+
+            is ReaderUiState.Content -> {
+                ReaderPager(
+                    cards = state.cards,
+                    pagerState = pagerState,
+                    onEvent = viewModel::onEvent,
                 )
-
-                is ReaderUiState.Content -> {
-                    ReaderPager(
-                        cards = state.cards,
-                        pagerState = pagerState,
-                        onEvent = viewModel::onEvent,
-                    )
-                    TopOverlay(
-                        currentIndex = pagerState.currentPage,
-                        total = state.cards.size,
-                        onOpenStats = onOpenStats,
-                        onOpenSettings = onOpenSettings,
-                    )
-                }
+                TopOverlay(
+                    currentIndex = pagerState.currentPage,
+                    total = state.cards.size,
+                    onOpenSettings = onOpenSettings,
+                )
             }
         }
     }
@@ -113,29 +99,23 @@ private fun ReaderPager(
     }
 }
 
-/** Верхняя строка поверх листалки: статистика — слева, позиция — по центру, настройки — справа. */
+/**
+ * Верхняя строка поверх листалки: позиция — строго по центру экрана,
+ * настройки — справа. Статистика переехала на вкладку «Профиль».
+ */
 @Composable
 private fun TopOverlay(
     currentIndex: Int,
     total: Int,
-    onOpenStats: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onOpenStats) {
-            Icon(
-                imageVector = Icons.Outlined.Insights,
-                contentDescription = "Статистика",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             AnimatedContent(
                 targetState = currentIndex,
                 transitionSpec = {
@@ -154,12 +134,14 @@ private fun TopOverlay(
                 )
             }
         }
-        IconButton(onClick = onOpenSettings) {
-            Icon(
-                imageVector = Icons.Outlined.Settings,
-                contentDescription = "Настройки",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Box(modifier = Modifier.align(Alignment.CenterEnd)) {
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    imageVector = Icons.Outlined.Settings,
+                    contentDescription = "Настройки",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

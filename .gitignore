@@ -4,12 +4,16 @@ build/
 captures/
 .externalNativeBuild/
 .cxx/
+.kotlin/
 
 # Локальные конфиги и секреты — никогда не коммитить
 local.properties
 release.jks
 *.jks
 *.keystore
+
+# Готовые артефакты сборок (APK для релизов)
+*.apk
 
 # IDE
 .idea/
