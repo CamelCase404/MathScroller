@@ -9,10 +9,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +30,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -41,11 +46,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -61,7 +64,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -83,9 +88,11 @@ private val PillShape = RoundedCornerShape(percent = 50)
 /**
  * Карточка задания: Large shape, отступы по сетке 4/8dp, без «пузырьковых» теней.
  *
- * Физика: подсказки — прогрессивные, три ступени ([HintSection]); появление
- * результата проверки — AnimatedVisibility с expandVertically на expressive
- * spring. Никаких таймеров и delay() (исключение — stagger шагов решения).
+ * Компоновка: условие с подсказкой ([HintBlock]) центрируются по вертикали в
+ * доступной зоне; подсказка выезжает прямо под текст задания — без модальных
+ * окон. Появление результата проверки — AnimatedVisibility с expandVertically
+ * на expressive spring. Никаких таймеров и delay() (исключение — stagger
+ * шагов решения).
  */
 @Composable
 fun TaskCard(
@@ -125,10 +132,15 @@ fun TaskCard(
 
             Spacer(Modifier.height(12.dp))
 
-            // Условие и картинка — в.weight(1f)-контейнере: при открытой
-            // клавиатуре сжимается первой, а поле ответа остаётся видимым.
-            Box(modifier = Modifier.weight(1f)) {
-                Column {
+            // Условие, картинка и подсказка — по центру доступной зоны:
+            // карточка «дышит», подсказка выезжает прямо под текст задания.
+            // weight(1f)-контейнер сжимается первым при открытой клавиатуре,
+            // поэтому поле ответа остаётся видимым.
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     KatexView(
                         content = task.condition,
                         textColor = colorScheme.onSurface,
@@ -144,6 +156,10 @@ fun TaskCard(
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
+
+                    Spacer(Modifier.height(8.dp))
+
+                    HintBlock(task = task)
                 }
             }
 
@@ -160,10 +176,6 @@ fun TaskCard(
                     CheckResultBanner(result = verified.result)
                 }
             }
-
-            Spacer(Modifier.height(8.dp))
-
-            HintSection(task = task)
         }
     }
 }
@@ -384,164 +396,221 @@ private fun hintStageIcon(stage: HintStage): ImageVector = when (stage) {
     HintStage.SOLUTION -> Icons.Outlined.MenuBook
 }
 
-private fun hintButtonLabel(stage: HintStage): String = when (stage) {
-    HintStage.NONE -> "Подсказка 1/3"
-    HintStage.START -> "Подсказка 2/3"
-    HintStage.FORMULA -> "Полное решение"
-    HintStage.SOLUTION -> "Скрыть решение"
-}
+private fun hintButtonLabel(stage: HintStage, hasExplanation: Boolean): String =
+    if (!hasExplanation) {
+        if (stage == HintStage.NONE) "Разъяснение темы" else "Скрыть разъяснение"
+    } else when (stage) {
+        HintStage.NONE -> "Подсказка 1/3"
+        HintStage.START -> "Подсказка 2/3"
+        HintStage.FORMULA -> "Полное решение"
+        HintStage.SOLUTION -> "Скрыть подсказку"
+    }
+
+private fun nextHintStage(stage: HintStage, hasExplanation: Boolean): HintStage =
+    if (!hasExplanation) {
+        if (stage == HintStage.NONE) HintStage.SOLUTION else HintStage.NONE
+    } else when (stage) {
+        HintStage.NONE -> HintStage.START
+        HintStage.START -> HintStage.FORMULA
+        HintStage.FORMULA -> HintStage.SOLUTION
+        HintStage.SOLUTION -> HintStage.NONE
+    }
+
+/** Порог свайпа для открытия/закрытия подсказки. */
+private val HINT_SWIPE_THRESHOLD = 24.dp
 
 /**
- * Прогрессивные подсказки трёх ступеней:
- * 1. «С чего начать» — ModalBottomSheet;
- * 2. формула/теорема — второй лист;
- * 3. полное решение — раскрывается in-place, шаги со stagger-появлением.
+ * Прогрессивная подсказка трёх ступеней, инлайн: контент выезжает прямо
+ * под текст задания — никаких модальных окон.
  *
- * Если в источнике нет [Task.explanation], откат на один лист с пояснением
- * темы (старый формат).
+ * Жесты на пилюле-триггере: свайп вверх — открыть, свайп вниз — закрыть,
+ * тап — следующая ступень (иконки Lightbulb → Functions → MenuBook).
+ * Живёт в маленькой зоне, поэтому пагинацию листалки не ловит.
+ *
+ * Если в источнике нет [Task.explanation] — откат на старый формат: одна
+ * панель с пояснением темы.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HintSection(task: Task) {
+private fun HintBlock(task: Task) {
     val colorScheme = MaterialTheme.colorScheme
+    val density = LocalDensity.current
     val explanation = task.explanation
+    val hasExplanation = explanation != null
     var stage by rememberSaveable(task.id) { mutableStateOf(HintStage.NONE) }
-    var sheetVisible by remember { mutableStateOf(false) }
+    val open = stage != HintStage.NONE
+    val swipeThresholdPx = with(density) { HINT_SWIPE_THRESHOLD.toPx() }
 
-    if (explanation == null) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // Ручка — визуальная подсказка, что зону можно свайпать.
+        Box(
+            modifier = Modifier
+                .width(32.dp)
+                .height(4.dp)
+                .clip(PillShape)
+                .background(colorScheme.outlineVariant),
+        )
+        Spacer(Modifier.height(6.dp))
+
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .clip(PillShape)
+                .background(
+                    if (open) colorScheme.secondaryContainer else Color.Transparent,
+                )
+                .pointerInput(Unit) {
+                    var totalDrag = 0f
+                    detectVerticalDragGestures(
+                        onDragStart = { totalDrag = 0f },
+                        onVerticalDrag = { change, dragAmount ->
+                            change.consume()
+                            totalDrag += dragAmount
+                        },
+                        onDragEnd = {
+                            // stage читается через делегат — значение всегда
+                            // актуальное (pointerInput(Unit) не перезапускается).
+                            when {
+                                totalDrag < -swipeThresholdPx && stage == HintStage.NONE ->
+                                    stage = HintStage.START
+                                totalDrag > swipeThresholdPx && stage != HintStage.NONE ->
+                                    stage = HintStage.NONE
+                            }
+                        },
+                    )
+                }
+                .pointerInput(Unit) {
+                    detectTapGestures(onTap = {
+                        stage = nextHintStage(stage, hasExplanation)
+                    })
+                }
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            TextButton(onClick = { sheetVisible = true }) {
-                Text("Разъяснение темы")
+            AnimatedContent(
+                targetState = stage,
+                transitionSpec = {
+                    (fadeIn(MotionTokens.effects) + scaleIn(MotionTokens.iconPop)) togetherWith
+                        (fadeOut(MotionTokens.effects) + scaleOut(MotionTokens.iconPop))
+                },
+                label = "hint-icon",
+            ) { current ->
+                Icon(
+                    imageVector = hintStageIcon(current),
+                    contentDescription = null,
+                    tint = if (open) colorScheme.onSecondaryContainer
+                    else colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Text(
+                text = hintButtonLabel(stage, hasExplanation),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (open) colorScheme.onSecondaryContainer
+                else colorScheme.onSurfaceVariant,
+            )
+        }
+
+        AnimatedVisibility(
+            visible = open,
+            enter = expandVertically(MotionTokens.revealSize) +
+                slideInVertically { it } + fadeIn(MotionTokens.effects),
+            exit = shrinkVertically(MotionTokens.revealSize) +
+                slideOutVertically { it } + fadeOut(MotionTokens.effects),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp),
+        ) {
+            // Кроссфейд контента при переключении ступени.
+            AnimatedContent(
+                targetState = stage,
+                transitionSpec = {
+                    fadeIn(MotionTokens.effects) togetherWith fadeOut(MotionTokens.effects)
+                },
+                label = "hint-content",
+            ) { current ->
+                HintPanel(task = task, stage = current)
             }
         }
-        if (sheetVisible) {
-            ModalBottomSheet(onDismissRequest = { sheetVisible = false }) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(bottom = 32.dp),
-                ) {
-                    Text(
-                        text = "Правильный ответ: ${referenceAnswerLabel(task)}",
-                        style = AnswerTypography,
-                        color = colorScheme.onSurface,
+    }
+}
+
+/** Контент ступени подсказки: текст-подсказка, формула или полное решение. */
+@Composable
+private fun HintPanel(task: Task, stage: HintStage) {
+    val colorScheme = MaterialTheme.colorScheme
+    val shapes = MaterialTheme.shapes
+    val explanation = task.explanation
+
+    if (explanation == null) {
+        Surface(shape = shapes.medium, color = colorScheme.surface) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+            ) {
+                Text(
+                    text = "Правильный ответ: ${referenceAnswerLabel(task)}",
+                    style = AnswerTypography,
+                    color = colorScheme.onSurface,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "${task.topicTitle}. ${task.topicExplanation}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        return
+    }
+
+    when (stage) {
+        HintStage.START -> Surface(shape = shapes.medium, color = colorScheme.surface) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+            ) {
+                Text(
+                    text = "С чего начать",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = explanation.startHint ?: "Подсказка для этого задания не заготовлена.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colorScheme.onSurface,
+                )
+            }
+        }
+
+        HintStage.FORMULA -> Surface(shape = shapes.medium, color = colorScheme.surface) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+            ) {
+                val formula = explanation.formula
+                if (formula != null) {
+                    KatexView(
+                        content = formula,
+                        textColor = colorScheme.onSurface,
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                    Spacer(Modifier.height(8.dp))
+                } else {
                     Text(
-                        text = "${task.topicTitle}. ${task.topicExplanation}",
+                        text = "Формула для этого задания не заготовлена.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colorScheme.onSurfaceVariant,
                     )
                 }
             }
         }
-        return
-    }
 
-    Column {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            TextButton(
-                onClick = {
-                    stage = when (stage) {
-                        HintStage.NONE -> HintStage.START
-                        HintStage.START -> HintStage.FORMULA
-                        HintStage.FORMULA -> HintStage.SOLUTION
-                        HintStage.SOLUTION -> HintStage.NONE
-                    }
-                    sheetVisible = stage == HintStage.START || stage == HintStage.FORMULA
-                },
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    // Смена иконки ступени: Lightbulb → Functions → MenuBook.
-                    AnimatedContent(
-                        targetState = stage,
-                        transitionSpec = {
-                            (fadeIn(MotionTokens.effects) + scaleIn(MotionTokens.iconPop)) togetherWith
-                                (fadeOut(MotionTokens.effects) + scaleOut(MotionTokens.iconPop))
-                        },
-                        label = "hint-icon",
-                    ) { current ->
-                        Icon(
-                            imageVector = hintStageIcon(current),
-                            contentDescription = null,
-                            tint = colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                    Text(hintButtonLabel(stage))
-                }
-            }
-        }
+        HintStage.SOLUTION -> SolutionContent(task = task)
 
-        if (sheetVisible) {
-            ModalBottomSheet(onDismissRequest = { sheetVisible = false }) {
-                HintSheetContent(task = task, stage = stage)
-            }
-        }
-
-        AnimatedVisibility(
-            visible = stage == HintStage.SOLUTION,
-            enter = expandVertically(MotionTokens.revealSize) + fadeIn(MotionTokens.effects),
-            exit = shrinkVertically(MotionTokens.revealSize) + fadeOut(MotionTokens.effects),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            SolutionContent(task = task)
-        }
-    }
-}
-
-/** Лист подсказки 1–2 ступени: «С чего начать» или формула/теорема. */
-@Composable
-private fun HintSheetContent(task: Task, stage: HintStage) {
-    val colorScheme = MaterialTheme.colorScheme
-    val explanation = task.explanation ?: return
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp)
-            .padding(bottom = 32.dp),
-    ) {
-        Text(
-            text = when (stage) {
-                HintStage.START -> "С чего начать"
-                else -> "Формула"
-            },
-            style = MaterialTheme.typography.headlineSmall,
-            color = colorScheme.onSurface,
-        )
-        Spacer(Modifier.height(12.dp))
-        when (stage) {
-            HintStage.START -> Text(
-                text = explanation.startHint ?: "Подсказка для этого задания не заготовлена.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = colorScheme.onSurface,
-            )
-
-            HintStage.FORMULA -> explanation.formula?.let { formula ->
-                KatexView(
-                    content = formula,
-                    textColor = colorScheme.onSurface,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            } ?: Text(
-                text = "Формула для этого задания не заготовлена.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = colorScheme.onSurfaceVariant,
-            )
-
-            else -> Unit
-        }
+        HintStage.NONE -> Unit
     }
 }
 

@@ -117,16 +117,18 @@ private fun ReaderPager(
         contentPadding = PaddingValues(top = 56.dp, bottom = 16.dp),
         beyondViewportPageCount = 1,
     ) { page ->
-        // Расстояние от текущей страницы: 0 — текущая, ±1 — соседняя (с дробной
-        // частью жеста). Соседние карточки уменьшаются и тускнеют — глубина
-        // в стиле TikTok. Чтение pagerState перерисовывает только контент.
-        val pageOffset = pagerState.currentPage - page + pagerState.currentPageOffsetFraction
-        val distance = abs(pageOffset).coerceAtMost(1f)
         TaskCard(
             card = cards[page],
             settings = settings,
             onEvent = onEvent,
+            // Соседние карточки уменьшаются и тускнеют — глубина в стиле TikTok.
+            // Чтение pagerState — строго внутри draw-фазы graphicsLayer: при
+            // прокрутке перерисовывается только слой, карточка НЕ рекомпозиится
+            // (иначе WebView и поле ответа дёргаются на каждом кадре скролла).
             modifier = Modifier.graphicsLayer {
+                val pageOffset =
+                    pagerState.currentPage - page + pagerState.currentPageOffsetFraction
+                val distance = abs(pageOffset).coerceAtMost(1f)
                 val scale = 1f - 0.06f * distance
                 scaleX = scale
                 scaleY = scale

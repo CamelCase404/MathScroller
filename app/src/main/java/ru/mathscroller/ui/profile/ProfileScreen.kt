@@ -1,9 +1,13 @@
 package ru.mathscroller.ui.profile
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,16 +17,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -40,6 +45,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.mathscroller.domain.model.StudyStats
+import ru.mathscroller.ui.motion.MotionTokens
 import java.time.LocalDate
 
 /**
@@ -207,8 +213,10 @@ private fun StatsCard(
         shadowElevation = 0.dp,
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -238,7 +246,7 @@ private fun StatsCard(
     }
 }
 
-/** Карточка аналитики: шкала точности и активность за неделю. */
+/** Карточка аналитики: компактное кольцо точности и активность за неделю. */
 @Composable
 private fun AnalyticsCard(
     stats: StudyStats,
@@ -253,18 +261,29 @@ private fun AnalyticsCard(
         shadowElevation = 0.dp,
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "Аналитика",
-                style = MaterialTheme.typography.labelLarge,
-                color = colorScheme.onSurfaceVariant,
-            )
-            AccuracyGauge(
-                percent = stats.accuracyPercent,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                AccuracyRing(percent = stats.accuracyPercent)
+                Column {
+                    Text(
+                        text = "Точность ответов",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colorScheme.onSurface,
+                    )
+                    Text(
+                        text = "${stats.correct} из ${stats.checks} проверок",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             WeekBars(
                 activity = stats.activity,
                 modifier = Modifier.fillMaxWidth(),
@@ -273,7 +292,10 @@ private fun AnalyticsCard(
     }
 }
 
-/** Карточка прогресса по темам. */
+/**
+ * Прогресс по темам — компактные чипы с мини-кольцом вместо полосок.
+ * Все темы остаются на экране: раздел компактнее, но ничего не урезан.
+ */
 @Composable
 private fun TopicsCard(topics: List<TopicProgress>) {
     val colorScheme = MaterialTheme.colorScheme
@@ -286,38 +308,67 @@ private fun TopicsCard(topics: List<TopicProgress>) {
         shadowElevation = 0.dp,
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .animateContentSize(),
         ) {
             Text(
                 text = "По темам",
                 style = MaterialTheme.typography.labelLarge,
                 color = colorScheme.onSurfaceVariant,
             )
-            topics.forEach { topic ->
-                val fraction = if (topic.total == 0) 0f else topic.solved.toFloat() / topic.total
-                Column(modifier = Modifier.padding(top = 12.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = topic.title,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colorScheme.onSurface,
-                        )
-                        Text(
-                            text = "${topic.solved}/${topic.total}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    LinearProgressIndicator(
-                        progress = { fraction },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+            Spacer(Modifier.height(12.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                topics.forEach { topic ->
+                    TopicChip(topic)
                 }
             }
+        }
+    }
+}
+
+/** Чип темы: мини-кольцо прогресса, название и счёт «решено/всего». */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TopicChip(topic: TopicProgress) {
+    val colorScheme = MaterialTheme.colorScheme
+    val fraction = if (topic.total == 0) 0f else topic.solved.toFloat() / topic.total
+    val animatedFraction by animateFloatAsState(
+        targetValue = fraction,
+        animationSpec = MotionTokens.charts,
+        label = "topic-fraction",
+    )
+
+    Surface(
+        shape = RoundedCornerShape(percent = 50),
+        color = colorScheme.surface,
+        contentColor = colorScheme.onSurface,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            CircularProgressIndicator(
+                progress = { animatedFraction },
+                modifier = Modifier.size(22.dp),
+                strokeWidth = 2.5.dp,
+                color = colorScheme.primary,
+                trackColor = colorScheme.surfaceContainerHighest,
+            )
+            Text(
+                text = topic.title,
+                style = MaterialTheme.typography.labelLarge,
+                color = colorScheme.onSurface,
+            )
+            Text(
+                text = "${topic.solved}/${topic.total}",
+                style = MaterialTheme.typography.labelSmall,
+                color = colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

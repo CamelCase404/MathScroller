@@ -47,8 +47,8 @@ data class FloatingNavBarTab(
  * Плавающий нижний бар в духе Telegram: скругления 28dp, полупрозрачный
  * surfaceContainer (с blur на Android 12+), spring-индикатор вкладки.
  *
- * Поведение при прокрутке ленты ([pushedDown]): бар уезжает вниз и сжимается
- * до 70% ширины («режим фокуса»), по остановке прокрутки пружинно
+ * Поведение при прокрутке ленты ([pushedDown]): бар мягко уезжает вниз и
+ * слегка сжимается («режим фокуса»), по остановке прокрутки пружинно
  * возвращается. Экран-владелец ленты передаёт состояние прокрутки pager'а.
  *
  * Примечание: RenderEffect размывает собственный фон-слой бара — backdrop
@@ -68,14 +68,15 @@ fun FloatingNavBar(
     val barShape = RoundedCornerShape(28.dp)
     val blurAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    // Выезд вниз + режим фокуса (70% ширины) при прокрутке ленты.
+    // Выезд вниз + мягкий режим фокуса (85% ширины) при прокрутке ленты —
+    // сдержанная амплитуда, чтобы движение читалось как плавное, а не дёрганое.
     val offsetY by animateDpAsState(
-        targetValue = if (pushedDown) 96.dp else 0.dp,
+        targetValue = if (pushedDown) 72.dp else 0.dp,
         animationSpec = MotionTokens.floatingBarDp,
         label = "bar-offset",
     )
     val focusScale by animateFloatAsState(
-        targetValue = if (pushedDown) 0.7f else 1f,
+        targetValue = if (pushedDown) 0.85f else 1f,
         animationSpec = MotionTokens.floatingBar,
         label = "bar-focus-scale",
     )
@@ -106,7 +107,7 @@ fun FloatingNavBar(
                 .then(if (blurAvailable) Modifier.blur(24.dp) else Modifier),
         )
 
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(64.dp)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(56.dp)) {
             val slotWidth = maxWidth / tabs.size
             val indicatorOffset by animateDpAsState(
                 targetValue = slotWidth * selectedTab,
@@ -119,12 +120,12 @@ fun FloatingNavBar(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(top = 6.dp)
-                    .size(width = indicatorWidth, height = 52.dp)
+                    .padding(top = 5.dp)
+                    .size(width = indicatorWidth, height = 46.dp)
                     .graphicsLayer {
                         translationX = with(density) { (indicatorOffset + 8.dp).toPx() }
                     }
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(colorScheme.secondaryContainer),
             )
 
@@ -157,7 +158,7 @@ fun FloatingNavBar(
                                     onTabSelected(index)
                                 },
                             )
-                            .padding(vertical = 6.dp),
+                            .padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {

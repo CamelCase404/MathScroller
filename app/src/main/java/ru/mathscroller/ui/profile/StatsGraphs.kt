@@ -43,8 +43,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.mathscroller.ui.motion.MotionTokens
 import java.time.LocalDate
-import kotlin.math.cos
-import kotlin.math.sin
 
 /** Дневная цель кольца «решено сегодня». */
 private const val DAILY_GOAL = 5
@@ -74,9 +72,9 @@ fun TodayRing(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(modifier = Modifier.size(112.dp), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.size(88.dp), contentAlignment = Alignment.Center) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val stroke = 10.dp.toPx()
+                val stroke = 8.dp.toPx()
                 val inset = stroke / 2
                 val arcSize = androidx.compose.ui.geometry.Size(
                     width = size.width - stroke,
@@ -114,7 +112,7 @@ fun TodayRing(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = animatedCount.toString(),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.titleLarge,
                     color = colorScheme.onSurface,
                 )
                 Text(
@@ -164,7 +162,7 @@ fun StreakPulse(
     ) {
         Box(
             modifier = Modifier
-                .size(56.dp)
+                .size(44.dp)
                 .drawBehind {
                     if (glowing) {
                         drawCircle(
@@ -184,7 +182,7 @@ fun StreakPulse(
                 contentDescription = null,
                 tint = if (streakDays > 0) colorScheme.primary else colorScheme.onSurfaceVariant,
                 modifier = Modifier
-                    .size(32.dp)
+                    .size(26.dp)
                     .graphicsLayer {
                         scaleX = pulse.value
                         scaleY = pulse.value
@@ -194,7 +192,7 @@ fun StreakPulse(
         Column {
             Text(
                 text = "$streakDays",
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.titleLarge,
                 color = colorScheme.onSurface,
             )
             Text(
@@ -207,108 +205,57 @@ fun StreakPulse(
 }
 
 /**
- * Точность: радиальная шкала 0–100% (верхняя полуокружность) с делениями
- * каждые 10% и стрелкой-указателем на spring.
+ * Компактное кольцо точности: полная дуга primary на spring, процент в
+ * центре. Заменило громоздкую радиальную шкалу — профиль стал компактнее.
  */
 @Composable
-fun AccuracyGauge(
+fun AccuracyRing(
     percent: Int,
     modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val needle = remember { Animatable(0f) }
+    val sweep = remember { Animatable(0f) }
     val animatedPercent by animateIntAsState(percent, label = "accuracy-percent")
 
     LaunchedEffect(percent) {
-        needle.animateTo(percent / 100f, MotionTokens.charts)
+        sweep.animateTo(percent / 100f, MotionTokens.charts)
     }
 
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Box(
+        modifier = modifier.size(64.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(92.dp),
-            contentAlignment = Alignment.BottomCenter,
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val stroke = 10.dp.toPx()
-                val centerX = size.width / 2f
-                // Основание шкалы — у нижнего края бокса.
-                val centerY = size.height - stroke
-                val radius = minOf(centerY - stroke, size.width / 2f - stroke)
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val stroke = 7.dp.toPx()
+            val arcSize = androidx.compose.ui.geometry.Size(
+                width = size.width - stroke,
+                height = size.height - stroke,
+            )
+            val topLeft = Offset(stroke / 2f, stroke / 2f)
 
-                // Верхняя полуокружность: от 180° (лево) через 270° (верх) в 360° (право).
-                val arcLeft = centerX - radius - stroke / 2f
-                val arcTop = centerY - radius - stroke / 2f
-                val arcSide = 2f * (radius + stroke / 2f)
-                val arcBox = androidx.compose.ui.geometry.Size(arcSide, arcSide)
-                val arcTopLeft = Offset(arcLeft, arcTop)
-
-                drawArc(
-                    color = colorScheme.surfaceContainerHighest,
-                    startAngle = 180f,
-                    sweepAngle = 180f,
-                    useCenter = false,
-                    topLeft = arcTopLeft,
-                    size = arcBox,
-                    style = Stroke(width = stroke, cap = StrokeCap.Round),
-                )
-                drawArc(
-                    color = colorScheme.primary,
-                    startAngle = 180f,
-                    sweepAngle = 180f * needle.value,
-                    useCenter = false,
-                    topLeft = arcTopLeft,
-                    size = arcBox,
-                    style = Stroke(width = stroke, cap = StrokeCap.Round),
-                )
-
-                // Деления каждые 10%.
-                val tickInner = radius - 8.dp.toPx()
-                for (i in 0..10) {
-                    val angle = Math.toRadians((180 + 18 * i).toDouble())
-                    drawLine(
-                        color = colorScheme.outlineVariant,
-                        start = Offset(
-                            centerX + (tickInner * cos(angle)).toFloat(),
-                            centerY + (tickInner * sin(angle)).toFloat(),
-                        ),
-                        end = Offset(
-                            centerX + (radius * cos(angle)).toFloat(),
-                            centerY + (radius * sin(angle)).toFloat(),
-                        ),
-                        strokeWidth = 1.5.dp.toPx(),
-                    )
-                }
-
-                // Стрелка-указатель.
-                val needleAngle = Math.toRadians((180 + 180 * needle.value).toDouble())
-                drawLine(
-                    color = colorScheme.onSurface,
-                    start = Offset(centerX, centerY),
-                    end = Offset(
-                        centerX + (tickInner * 0.8f * cos(needleAngle)).toFloat(),
-                        centerY + (tickInner * 0.8f * sin(needleAngle)).toFloat(),
-                    ),
-                    strokeWidth = 3.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-            }
-            Text(
-                text = "$animatedPercent%",
-                style = MaterialTheme.typography.titleLarge,
+            drawArc(
+                color = colorScheme.surfaceContainerHighest,
+                startAngle = 0f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = stroke, cap = StrokeCap.Round),
+            )
+            drawArc(
                 color = colorScheme.primary,
-                modifier = Modifier.padding(bottom = 14.dp),
+                startAngle = -90f,
+                sweepAngle = 360f * sweep.value,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = stroke, cap = StrokeCap.Round),
             )
         }
-        Spacer(Modifier.height(6.dp))
         Text(
-            text = "Точность ответов",
-            style = MaterialTheme.typography.labelMedium,
-            color = colorScheme.onSurfaceVariant,
+            text = "$animatedPercent%",
+            style = MaterialTheme.typography.labelLarge,
+            color = colorScheme.onSurface,
         )
     }
 }
@@ -349,7 +296,7 @@ fun WeekBars(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(96.dp),
+                .height(64.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
