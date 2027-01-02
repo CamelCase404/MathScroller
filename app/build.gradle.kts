@@ -34,8 +34,8 @@ android {
         applicationId = "ru.mathscroller"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.3.1"
 
         // Живой парсер ФИПИ выключен по умолчанию: источник данных — assets/tasks.json.
         buildConfigField("boolean", "USE_LIVE_PARSER", "false")

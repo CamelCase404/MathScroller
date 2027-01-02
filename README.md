@@ -13,7 +13,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-M3%20Expressive-4285F4?style=flat-square&logo=jetpackcompose)
 
-### [⬇️ Скачать APK — v0.2.0 (~2.6 МБ)](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.2.0.apk)
+### [⬇️ Скачать APK — v0.3.1 (~2.8 МБ)](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.3.1.apk)
 
 [Все релизы](https://github.com/CamelCase404/MathScroller/releases) · [Инструкция по установке](#установка)
 
@@ -23,7 +23,7 @@
 
 ## Установка
 
-1. Скачайте [MathScroller-v0.2.0.apk](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.2.0.apk) (кнопка выше).
+1. Скачайте [MathScroller-v0.3.1.apk](https://github.com/CamelCase404/MathScroller/releases/latest/download/MathScroller-v0.3.1.apk) (кнопка выше).
 2. Откройте файл на телефоне. Если система спросит разрешение — **«Установить из неизвестных источников»** → разрешите для браузера/файлового менеджера.
 3. Готово — приложение работает полностью офлайн.
 
