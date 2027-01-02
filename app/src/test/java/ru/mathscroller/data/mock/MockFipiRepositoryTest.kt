@@ -2,6 +2,8 @@ package ru.mathscroller.data.mock
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.mathscroller.domain.model.AnswerCheckResult
@@ -18,6 +20,14 @@ class MockFipiRepositoryTest {
             "kesCode": "2.2.1.8",
             "topicTitle": "Арифметические действия",
             "topicExplanation": "Сложение и вычитание дробей.",
+            "explanation": {
+              "startHint": "Сложи единицы, затем десятки.",
+              "steps": [
+                "Складываем: 2 + 2 = 4.",
+                "Ответ: 4."
+              ],
+              "formula": "2 + 2 = 4"
+            },
             "answerType": "SHORT",
             "choices": [],
             "referenceAnswer": "4"
@@ -73,6 +83,20 @@ class MockFipiRepositoryTest {
         assertEquals(3, tasks[1].choices.size)
         assertEquals("21", tasks[1].choices[1].label)
         assertEquals("fig-none", tasks[0].conditionImage ?: "fig-none")
+    }
+
+    @Test
+    fun `per-task explanation is parsed`() = runTest {
+        val repository = MockFipiRepository { sampleJson }
+        val tasks = repository.fetchTasks()
+
+        val explanation = tasks[0].explanation
+        assertNotNull(explanation)
+        assertEquals(listOf("Складываем: 2 + 2 = 4.", "Ответ: 4."), explanation!!.steps)
+        assertEquals("2 + 2 = 4", explanation.formula)
+        assertEquals("Сложи единицы, затем десятки.", explanation.startHint)
+        // Задание t2 без explanation — откат на topicExplanation.
+        assertNull(tasks[1].explanation)
     }
 
     @Test

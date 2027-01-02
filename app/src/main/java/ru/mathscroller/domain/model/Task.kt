@@ -13,6 +13,18 @@ data class ChoiceOption(
     val label: String,
 )
 
+/**
+ * Разбор конкретного задания для прогрессивных подсказок трёх уровней:
+ *  1. [startHint] — «С чего начать» (одна-две строки);
+ *  2. [formula] — формула/теорема (LaTeX);
+ *  3. [steps] — полное решение по шагам (обычный текст).
+ */
+data class TaskExplanation(
+    val steps: List<String>,
+    val formula: String? = null,
+    val startHint: String? = null,
+)
+
 data class Task(
     val id: String,
     val number: Int,
@@ -23,6 +35,8 @@ data class Task(
     val kesCode: String,
     val topicTitle: String,
     val topicExplanation: String,
+    /** Пошаговый разбор задания; null — UI откатывается к topicExplanation. */
+    val explanation: TaskExplanation? = null,
     val answerType: AnswerType,
     val choices: List<ChoiceOption>,
     /**

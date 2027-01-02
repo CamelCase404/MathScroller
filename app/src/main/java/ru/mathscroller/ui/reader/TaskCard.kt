@@ -1,19 +1,18 @@
 package ru.mathscroller.ui.reader
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,59 +26,71 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Error
+import androidx.compose.material.icons.outlined.Functions
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import ru.mathscroller.domain.model.AnswerCheckResult
 import ru.mathscroller.domain.model.AnswerType
 import ru.mathscroller.domain.model.Task
+import ru.mathscroller.ui.motion.MotionTokens
 import ru.mathscroller.ui.reader.components.KatexView
+import ru.mathscroller.ui.settings.AppSettings
 import ru.mathscroller.ui.theme.AnswerTypography
-import ru.mathscroller.ui.theme.AppMotion
 
-/** Пилюля для чипов вариантов и бегунка — вместо несуществующего shapes.full. */
+/** Пилюля для чипов вариантов и номеров шагов — вместо несуществующего shapes.full. */
 private val PillShape = RoundedCornerShape(percent = 50)
 
 /**
  * Карточка задания: Large shape, отступы по сетке 4/8dp, без «пузырьковых» теней.
  *
- * Физика: раскрытие разъяснения управляется жестом (свайп вверх по ручке)
- * через Animatable + spring — никаких таймеров и delay(). Появление результата
- * проверки — AnimatedVisibility с expandVertically на expressive spring.
+ * Физика: подсказки — прогрессивные, три ступени ([HintSection]); появление
+ * результата проверки — AnimatedVisibility с expandVertically на expressive
+ * spring. Никаких таймеров и delay() (исключение — stagger шагов решения).
  */
 @Composable
 fun TaskCard(
     card: TaskCardUi,
+    settings: AppSettings,
     onEvent: (ReaderEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -87,9 +98,6 @@ fun TaskCard(
     val state = card.state
     val colorScheme = MaterialTheme.colorScheme
     val shapes = MaterialTheme.shapes
-
-    val explanationProgress = remember(task.id) { Animatable(0f) }
-    val scope = rememberCoroutineScope()
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -117,30 +125,34 @@ fun TaskCard(
 
             Spacer(Modifier.height(12.dp))
 
-            // Условие: текст + формулы (bodyLarge по шкале M3)
-            KatexView(
-                content = task.condition,
-                textColor = colorScheme.onSurface,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            // Условие и картинка — в.weight(1f)-контейнере: при открытой
+            // клавиатуре сжимается первой, а поле ответа остаётся видимым.
+            Box(modifier = Modifier.weight(1f)) {
+                Column {
+                    KatexView(
+                        content = task.condition,
+                        textColor = colorScheme.onSurface,
+                        fontSizePx = settings.textScale.fontPx,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
-            task.conditionImage?.let { imageName ->
-                Spacer(Modifier.height(12.dp))
-                ConditionImage(
-                    imageName = imageName,
-                    taskNumber = task.number,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    task.conditionImage?.let { imageName ->
+                        Spacer(Modifier.height(12.dp))
+                        ConditionImage(
+                            imageName = imageName,
+                            taskNumber = task.number,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
             }
 
-            Spacer(Modifier.weight(1f))
-
-            AnswerArea(task = task, state = state, onEvent = onEvent)
+            AnswerArea(task = task, state = state, settings = settings, onEvent = onEvent)
 
             AnimatedVisibility(
                 visible = state.checkState is CheckState.Verified,
-                enter = expandVertically(AppMotion.spatialSize) + fadeIn(AppMotion.spatial),
-                exit = shrinkVertically(AppMotion.spatialSize) + fadeOut(AppMotion.spatial),
+                enter = expandVertically(MotionTokens.revealSize) + fadeIn(MotionTokens.effects),
+                exit = shrinkVertically(MotionTokens.revealSize) + fadeOut(MotionTokens.effects),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 val verified = state.checkState as? CheckState.Verified
@@ -151,11 +163,7 @@ fun TaskCard(
 
             Spacer(Modifier.height(8.dp))
 
-            ExplanationSection(
-                task = task,
-                progress = explanationProgress,
-                scope = scope,
-            )
+            HintSection(task = task)
         }
     }
 }
@@ -192,7 +200,12 @@ private fun ConditionImage(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 ) {
-                    Text(text = "!", style = MaterialTheme.typography.titleMedium)
+                    Icon(
+                        imageVector = Icons.Outlined.Error,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = colorScheme.onErrorContainer,
+                    )
                     Text(
                         text = "Изображение к заданию $taskNumber не загрузилось",
                         style = MaterialTheme.typography.bodyMedium,
@@ -244,6 +257,7 @@ private fun ConditionImage(
 private fun AnswerArea(
     task: Task,
     state: TaskCardState,
+    settings: AppSettings,
     onEvent: (ReaderEvent) -> Unit,
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -251,6 +265,13 @@ private fun AnswerArea(
     val isChecking = state.checkState is CheckState.Checking
     var answerInput by rememberSaveable(task.id) { mutableStateOf("") }
     val hasAnswer = (state.selectedChoiceId ?: answerInput).isNotBlank()
+    val haptic = LocalHapticFeedback.current
+
+    fun feedback() {
+        if (settings.hapticsEnabled) {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+    }
 
     when (task.answerType) {
         AnswerType.SHORT -> OutlinedTextField(
@@ -268,6 +289,14 @@ private fun AnswerArea(
                 keyboardType = KeyboardType.Text,
                 imeAction = ImeAction.Done,
             ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    // Автопроверка по Done (настройка «Автопроверка по Done»).
+                    if (settings.autoCheck && hasAnswer) {
+                        onEvent(ReaderEvent.CheckClicked(task.id, answerInput))
+                    }
+                },
+            ),
         )
 
         AnswerType.MULTIPLE -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -282,15 +311,27 @@ private fun AnswerArea(
             ) {
                 task.choices.forEach { choice ->
                     val selected = state.selectedChoiceId == choice.id
-                    Surface(
-                        onClick = { onEvent(ReaderEvent.ChoiceSelected(task.id, choice.id)) },
-                        shape = PillShape,
-                        color = if (selected) colorScheme.secondaryContainer else Color.Transparent,
-                        contentColor = if (selected) {
+                    // Плавное перетекание цвета выбора (spring по умолчанию).
+                    val containerColor by animateColorAsState(
+                        targetValue = if (selected) colorScheme.secondaryContainer else Color.Transparent,
+                        label = "choice-color",
+                    )
+                    val choiceContentColor by animateColorAsState(
+                        targetValue = if (selected) {
                             colorScheme.onSecondaryContainer
                         } else {
                             colorScheme.onSurfaceVariant
                         },
+                        label = "choice-content-color",
+                    )
+                    Surface(
+                        onClick = {
+                            feedback()
+                            onEvent(ReaderEvent.ChoiceSelected(task.id, choice.id))
+                        },
+                        shape = PillShape,
+                        color = containerColor,
+                        contentColor = choiceContentColor,
                         border = if (selected) null else BorderStroke(1.dp, colorScheme.outline),
                     ) {
                         Text(
@@ -309,7 +350,10 @@ private fun AnswerArea(
     // Единственное место с primary: акцентное действие «Проверить».
     Box(contentAlignment = Alignment.Center) {
         Button(
-            onClick = { onEvent(ReaderEvent.CheckClicked(task.id, answerInput)) },
+            onClick = {
+                feedback()
+                onEvent(ReaderEvent.CheckClicked(task.id, answerInput))
+            },
             enabled = hasAnswer && !isChecking,
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -317,10 +361,10 @@ private fun AnswerArea(
         }
         AnimatedVisibility(
             visible = isChecking,
-            enter = fadeIn(AppMotion.effects) +
-                scaleIn(initialScale = 0.8f, animationSpec = AppMotion.effects),
-            exit = fadeOut(AppMotion.effects) +
-                scaleOut(targetScale = 0.8f, animationSpec = AppMotion.effects),
+            enter = fadeIn(MotionTokens.effects) +
+                scaleIn(initialScale = 0.8f, animationSpec = MotionTokens.effects),
+            exit = fadeOut(MotionTokens.effects) +
+                scaleOut(targetScale = 0.8f, animationSpec = MotionTokens.effects),
         ) {
             CircularProgressIndicator(
                 modifier = Modifier.size(20.dp),
@@ -331,124 +375,313 @@ private fun AnswerArea(
     }
 }
 
+/** Ступени прогрессивной подсказки: три уровня с эскалацией, финал — in-place. */
+private enum class HintStage { NONE, START, FORMULA, SOLUTION }
+
+private fun hintStageIcon(stage: HintStage): ImageVector = when (stage) {
+    HintStage.NONE, HintStage.START -> Icons.Outlined.Lightbulb
+    HintStage.FORMULA -> Icons.Outlined.Functions
+    HintStage.SOLUTION -> Icons.Outlined.MenuBook
+}
+
+private fun hintButtonLabel(stage: HintStage): String = when (stage) {
+    HintStage.NONE -> "Подсказка 1/3"
+    HintStage.START -> "Подсказка 2/3"
+    HintStage.FORMULA -> "Полное решение"
+    HintStage.SOLUTION -> "Скрыть решение"
+}
+
 /**
- * Разъяснение темы: тап по ручке переключает блок, свайп вверх плавно раскрывает.
- * Прогресс — Animatable, анимации — spring из MotionScheme Expressive.
+ * Прогрессивные подсказки трёх ступеней:
+ * 1. «С чего начать» — ModalBottomSheet;
+ * 2. формула/теорема — второй лист;
+ * 3. полное решение — раскрывается in-place, шаги со stagger-появлением.
+ *
+ * Если в источнике нет [Task.explanation], откат на один лист с пояснением
+ * темы (старый формат).
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ExplanationSection(
-    task: Task,
-    progress: Animatable<Float, AnimationVector1D>,
-    scope: CoroutineScope,
-) {
+private fun HintSection(task: Task) {
     val colorScheme = MaterialTheme.colorScheme
-    val shapes = MaterialTheme.shapes
-    val density = LocalDensity.current
-    val dragRangePx = with(density) { 160.dp.toPx() }
-    val slideOffsetPx = with(density) { 24.dp.toPx() }
-    val expanded = progress.value > 0.5f
+    val explanation = task.explanation
+    var stage by rememberSaveable(task.id) { mutableStateOf(HintStage.NONE) }
+    var sheetVisible by remember { mutableStateOf(false) }
+
+    if (explanation == null) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            TextButton(onClick = { sheetVisible = true }) {
+                Text("Разъяснение темы")
+            }
+        }
+        if (sheetVisible) {
+            ModalBottomSheet(onDismissRequest = { sheetVisible = false }) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .padding(bottom = 32.dp),
+                ) {
+                    Text(
+                        text = "Правильный ответ: ${referenceAnswerLabel(task)}",
+                        style = AnswerTypography,
+                        color = colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = "${task.topicTitle}. ${task.topicExplanation}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        return
+    }
 
     Column {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            TextButton(
+                onClick = {
+                    stage = when (stage) {
+                        HintStage.NONE -> HintStage.START
+                        HintStage.START -> HintStage.FORMULA
+                        HintStage.FORMULA -> HintStage.SOLUTION
+                        HintStage.SOLUTION -> HintStage.NONE
+                    }
+                    sheetVisible = stage == HintStage.START || stage == HintStage.FORMULA
+                },
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    // Смена иконки ступени: Lightbulb → Functions → MenuBook.
+                    AnimatedContent(
+                        targetState = stage,
+                        transitionSpec = {
+                            (fadeIn(MotionTokens.effects) + scaleIn(MotionTokens.iconPop)) togetherWith
+                                (fadeOut(MotionTokens.effects) + scaleOut(MotionTokens.iconPop))
+                        },
+                        label = "hint-icon",
+                    ) { current ->
+                        Icon(
+                            imageVector = hintStageIcon(current),
+                            contentDescription = null,
+                            tint = colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Text(hintButtonLabel(stage))
+                }
+            }
+        }
+
+        if (sheetVisible) {
+            ModalBottomSheet(onDismissRequest = { sheetVisible = false }) {
+                HintSheetContent(task = task, stage = stage)
+            }
+        }
+
         AnimatedVisibility(
-            visible = expanded,
-            enter = expandVertically(AppMotion.spatialSize) + fadeIn(AppMotion.spatial),
-            exit = shrinkVertically(AppMotion.spatialSize) + fadeOut(AppMotion.spatial),
+            visible = stage == HintStage.SOLUTION,
+            enter = expandVertically(MotionTokens.revealSize) + fadeIn(MotionTokens.effects),
+            exit = shrinkVertically(MotionTokens.revealSize) + fadeOut(MotionTokens.effects),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Column(
+            SolutionContent(task = task)
+        }
+    }
+}
+
+/** Лист подсказки 1–2 ступени: «С чего начать» или формула/теорема. */
+@Composable
+private fun HintSheetContent(task: Task, stage: HintStage) {
+    val colorScheme = MaterialTheme.colorScheme
+    val explanation = task.explanation ?: return
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp)
+            .padding(bottom = 32.dp),
+    ) {
+        Text(
+            text = when (stage) {
+                HintStage.START -> "С чего начать"
+                else -> "Формула"
+            },
+            style = MaterialTheme.typography.headlineSmall,
+            color = colorScheme.onSurface,
+        )
+        Spacer(Modifier.height(12.dp))
+        when (stage) {
+            HintStage.START -> Text(
+                text = explanation.startHint ?: "Подсказка для этого задания не заготовлена.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = colorScheme.onSurface,
+            )
+
+            HintStage.FORMULA -> explanation.formula?.let { formula ->
+                KatexView(
+                    content = formula,
+                    textColor = colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } ?: Text(
+                text = "Формула для этого задания не заготовлена.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant,
+            )
+
+            else -> Unit
+        }
+    }
+}
+
+/**
+ * Полное решение (третья ступень подсказки): пронумерованные шаги,
+ * появляющиеся по очереди (stagger), формула, выделенный ответ и футер темы.
+ */
+@Composable
+private fun SolutionContent(task: Task) {
+    val colorScheme = MaterialTheme.colorScheme
+    val shapes = MaterialTheme.shapes
+    val explanation = task.explanation ?: return
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colorScheme.surface, shapes.medium)
+            .padding(16.dp),
+    ) {
+        Text(
+            text = "Разбор задания ${task.number}",
+            style = MaterialTheme.typography.titleSmall,
+            color = colorScheme.onSurface,
+        )
+        Spacer(Modifier.height(12.dp))
+
+        StaggeredSteps(steps = explanation.steps)
+
+        explanation.formula?.let { formula ->
+            KatexView(
+                content = formula,
+                textColor = colorScheme.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .graphicsLayer {
-                        alpha = progress.value
-                        translationY = (1f - progress.value) * slideOffsetPx
-                    }
-                    .background(colorScheme.surface, shapes.medium)
-                    .padding(12.dp),
+                    .padding(top = 12.dp),
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        Surface(
+            shape = PillShape,
+            color = colorScheme.tertiaryContainer,
+            contentColor = colorScheme.onTertiaryContainer,
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
-                    text = "Правильный ответ: ${task.referenceAnswer}",
-                    style = AnswerTypography,
-                    color = colorScheme.onSurface,
+                    text = "Ответ:",
+                    style = MaterialTheme.typography.labelLarge,
                 )
-                Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "${task.topicTitle}. ${task.topicExplanation}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colorScheme.onSurfaceVariant,
+                    text = referenceAnswerLabel(task),
+                    style = MaterialTheme.typography.titleMedium,
                 )
             }
         }
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(8.dp))
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shapes.small)
-                .pointerInput(Unit) {
-                    detectVerticalDragGestures(
-                        onDragStart = { },
-                        onVerticalDrag = { change, dragAmount ->
-                            change.consume()
-                            val next = (progress.value - dragAmount / dragRangePx).coerceIn(0f, 1f)
-                            scope.launch { progress.snapTo(next) }
-                        },
-                        onDragEnd = {
-                            val target = if (progress.value > 0.5f) 1f else 0f
-                            scope.launch { progress.animateTo(target, AppMotion.spatial) }
-                        },
-                        onDragCancel = {
-                            scope.launch {
-                                progress.animateTo(
-                                    if (progress.value > 0.5f) 1f else 0f,
-                                    AppMotion.spatial,
-                                )
-                            }
-                        },
-                    )
-                }
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = {
-                            val target = if (progress.value > 0.5f) 1f else 0f
-                            scope.launch { progress.animateTo(target, AppMotion.spatial) }
-                        },
-                    )
-                },
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    modifier = Modifier
-                        .width(32.dp)
-                        .height(4.dp)
-                        .clip(PillShape)
-                        .background(colorScheme.outline, PillShape),
-                )
-                Spacer(Modifier.height(4.dp))
+        Text(
+            text = "Тема: ${task.topicTitle}",
+            style = MaterialTheme.typography.bodySmall,
+            color = colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/**
+ * Шаги решения, появляющиеся по очереди: stagger
+ * [MotionTokens.STAGGER_STEP_MS] — задокументированное исключение из правила
+ * «spring без delay()» (спека редизайна, п. 3).
+ */
+@Composable
+private fun StaggeredSteps(steps: List<String>) {
+    val colorScheme = MaterialTheme.colorScheme
+    var visibleCount by remember(steps) { mutableIntStateOf(0) }
+
+    LaunchedEffect(steps) {
+        repeat(steps.size) { index ->
+            visibleCount = index + 1
+            delay(MotionTokens.STAGGER_STEP_MS.toLong())
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        steps.forEachIndexed { index, step ->
+            AnimatedVisibility(
+                visible = index < visibleCount,
+                enter = expandVertically(MotionTokens.revealSize) + fadeIn(MotionTokens.effects),
+                exit = shrinkVertically(MotionTokens.revealSize) + fadeOut(MotionTokens.effects),
+            ) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    StepNumber(number = index + 1)
                     Text(
-                        text = "Разъяснение темы",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "▾",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colorScheme.onSurfaceVariant,
-                        modifier = Modifier.graphicsLayer {
-                            rotationZ = 180f * progress.value
-                        },
+                        text = step,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colorScheme.onSurface,
                     )
                 }
             }
         }
     }
 }
+
+/** Круглый номер шага разбора. */
+@Composable
+private fun StepNumber(number: Int) {
+    val colorScheme = MaterialTheme.colorScheme
+    Surface(
+        shape = PillShape,
+        color = colorScheme.secondaryContainer,
+        contentColor = colorScheme.onSecondaryContainer,
+        modifier = Modifier.size(24.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = "$number",
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
+    }
+}
+
+/**
+ * Правильный ответ для отображения. Для MULTIPLE эталон хранит id варианта —
+ * показываем label, а не id.
+ */
+private fun referenceAnswerLabel(task: Task): String =
+    if (task.answerType == AnswerType.MULTIPLE) {
+        task.choices.firstOrNull { it.id == task.referenceAnswer }?.label ?: task.referenceAnswer
+    } else {
+        task.referenceAnswer
+    }
 
 @Composable
 private fun CheckResultBanner(
@@ -466,10 +699,10 @@ private fun CheckResultBanner(
         AnswerCheckResult.Correct -> colorScheme.onTertiaryContainer
         else -> colorScheme.onErrorContainer
     }
-    val glyph = when (result) {
-        AnswerCheckResult.Correct -> "✓"
-        is AnswerCheckResult.Wrong -> "✕"
-        is AnswerCheckResult.Failure -> "!"
+    val icon = when (result) {
+        AnswerCheckResult.Correct -> Icons.Outlined.CheckCircle
+        is AnswerCheckResult.Wrong -> Icons.Outlined.Close
+        is AnswerCheckResult.Failure -> Icons.Outlined.Error
     }
     val text = when (result) {
         AnswerCheckResult.Correct -> "Верно!"
@@ -488,7 +721,12 @@ private fun CheckResultBanner(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = glyph, style = MaterialTheme.typography.titleMedium)
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                tint = contentColor,
+            )
             Text(text = text, style = MaterialTheme.typography.bodyMedium)
         }
     }

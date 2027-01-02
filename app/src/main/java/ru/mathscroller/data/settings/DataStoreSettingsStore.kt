@@ -16,7 +16,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import ru.mathscroller.ui.settings.AppSettings
 import ru.mathscroller.ui.settings.SettingsStore
+import ru.mathscroller.ui.settings.TextScale
 import ru.mathscroller.ui.settings.ThemeMode
+import ru.mathscroller.ui.theme.AppTheme
 
 private val Context.appSettingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "app_settings")
 
@@ -35,24 +37,38 @@ class DataStoreSettingsStore(context: Context) : SettingsStore {
         dataStore.edit { it[ThemeModeKey] = mode.name }
     }
 
-    override suspend fun setDynamicColor(enabled: Boolean) {
-        dataStore.edit { it[DynamicColorKey] = enabled }
+    override suspend fun setAppTheme(theme: AppTheme) {
+        dataStore.edit { it[AppThemeKey] = theme.name }
     }
 
-    override suspend fun setAccent(accentId: String) {
-        dataStore.edit { it[AccentKey] = accentId }
+    override suspend fun setTextScale(scale: TextScale) {
+        dataStore.edit { it[TextScaleKey] = scale.name }
+    }
+
+    override suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[HapticsKey] = enabled }
+    }
+
+    override suspend fun setAutoCheck(enabled: Boolean) {
+        dataStore.edit { it[AutoCheckKey] = enabled }
     }
 
     private fun decode(prefs: Preferences) = AppSettings(
         themeMode = prefs[ThemeModeKey]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
             ?: ThemeMode.SYSTEM,
-        dynamicColor = prefs[DynamicColorKey] ?: true,
-        accentId = prefs[AccentKey] ?: "default",
+        appTheme = prefs[AppThemeKey]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() }
+            ?: AppTheme.DYNAMIC,
+        textScale = prefs[TextScaleKey]?.let { runCatching { TextScale.valueOf(it) }.getOrNull() }
+            ?: TextScale.NORMAL,
+        hapticsEnabled = prefs[HapticsKey] ?: true,
+        autoCheck = prefs[AutoCheckKey] ?: true,
     )
 
     private companion object {
         val ThemeModeKey = stringPreferencesKey("theme_mode")
-        val DynamicColorKey = booleanPreferencesKey("dynamic_color")
-        val AccentKey = stringPreferencesKey("accent")
+        val AppThemeKey = stringPreferencesKey("app_theme")
+        val TextScaleKey = stringPreferencesKey("text_scale")
+        val HapticsKey = booleanPreferencesKey("haptics_enabled")
+        val AutoCheckKey = booleanPreferencesKey("auto_check")
     }
 }

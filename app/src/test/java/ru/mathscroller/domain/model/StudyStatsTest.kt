@@ -78,4 +78,23 @@ class StudyStatsTest {
         assertEquals(75, stats.accuracyPercent)
         assertEquals(0, StudyStats().accuracyPercent)
     }
+
+    @Test
+    fun `correct answers accumulate in daily activity`() {
+        val stats = applyCheck(
+            applyCheck(StudyStats(), "t1", correct = true, todayEpochDay = day),
+            "t2",
+            correct = true,
+            todayEpochDay = day,
+        )
+
+        assertEquals(mapOf(day to 2), stats.activity)
+    }
+
+    @Test
+    fun `wrong answers do not enter activity`() {
+        val stats = applyCheck(StudyStats(), "t1", correct = false, todayEpochDay = day)
+
+        assertEquals(emptyMap<Long, Int>(), stats.activity)
+    }
 }

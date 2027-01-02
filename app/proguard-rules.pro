@@ -9,3 +9,9 @@
 -keepclassmembers class ru.mathscroller.data.mock.** {
     @kotlinx.serialization.SerialName <fields>;
 }
+
+# JS-мост KatexView: методы @JavascriptInterface вызываются из JavaScript
+# по имени — R8 не должен их переименовывать или удалять.
+-keepclassmembers class ru.mathscroller.ui.reader.components.** {
+    @android.webkit.JavascriptInterface <methods>;
+}

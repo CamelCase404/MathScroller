@@ -10,6 +10,7 @@ import ru.mathscroller.domain.model.AnswerCheckResult
 import ru.mathscroller.domain.model.AnswerType
 import ru.mathscroller.domain.model.ChoiceOption
 import ru.mathscroller.domain.model.Task
+import ru.mathscroller.domain.model.TaskExplanation
 import ru.mathscroller.domain.repository.FipiRepository
 
 @Serializable
@@ -21,6 +22,7 @@ private data class TaskDto(
     val kesCode: String,
     val topicTitle: String,
     val topicExplanation: String,
+    val explanation: TaskExplanationDto? = null,
     val answerType: String,
     val choices: List<ChoiceDto> = emptyList(),
     val referenceAnswer: String,
@@ -30,6 +32,13 @@ private data class TaskDto(
 private data class ChoiceDto(
     val id: String,
     val label: String,
+)
+
+@Serializable
+private data class TaskExplanationDto(
+    val steps: List<String> = emptyList(),
+    val formula: String? = null,
+    val startHint: String? = null,
 )
 
 /**
@@ -73,6 +82,9 @@ class MockFipiRepository(
         kesCode = kesCode,
         topicTitle = topicTitle,
         topicExplanation = topicExplanation,
+        explanation = explanation?.takeIf {
+            it.steps.isNotEmpty() || it.formula != null || it.startHint != null
+        }?.let { TaskExplanation(it.steps, it.formula, it.startHint) },
         answerType = AnswerType.valueOf(answerType),
         choices = choices.map { ChoiceOption(it.id, it.label) },
         referenceAnswer = referenceAnswer,

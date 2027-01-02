@@ -4,22 +4,30 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Task
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,8 +37,11 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import ru.mathscroller.ui.components.FloatingNavBar
+import ru.mathscroller.ui.components.FloatingNavBarTab
 import ru.mathscroller.ui.profile.ProfileScreen
 import ru.mathscroller.ui.profile.ProfileViewModel
 import ru.mathscroller.ui.profile.ProfileViewModelFactory
@@ -59,8 +70,7 @@ class MainActivity : ComponentActivity() {
 
             MathScrollerTheme(
                 themeMode = settings.themeMode,
-                dynamicColor = settings.dynamicColor,
-                accentId = settings.accentId,
+                appTheme = settings.appTheme,
             ) {
                 val readerViewModel: TaskReaderViewModel =
                     viewModel(factory = TaskReaderViewModelFactory(container))
@@ -68,9 +78,25 @@ class MainActivity : ComponentActivity() {
                     viewModel(factory = ProfileViewModelFactory(container))
                 val snackbarHostState = remember { SnackbarHostState() }
                 var selectedTab by rememberSaveable { mutableIntStateOf(TAB_TASKS) }
+                // Прокрутка ленты: плавающий бар уезжает вниз («режим фокуса»).
+                var feedScrolling by remember { mutableStateOf(false) }
+                val navTabs = remember {
+                    listOf(
+                        FloatingNavBarTab(Icons.Outlined.Task, "Задания"),
+                        FloatingNavBarTab(Icons.Outlined.Person, "Профиль"),
+                    )
+                }
                 // Состояние вкладок (позиция pager'а, текст ответа) переживает
                 // переключение табов: SaveableStateProvider хранит rememberSaveable-состояние.
                 val stateHolder = rememberSaveableStateHolder()
+
+                // Видимость клавиатуры: нижняя навигация прячется при вводе ответа,
+                // чтобы поле было максимально близко к клавиатуре.
+                val density = LocalDensity.current
+                val imeInsets = WindowInsets.ime
+                val imeVisible by remember(imeInsets) {
+                    derivedStateOf { imeInsets.getBottom(density) > 0 }
+                }
 
                 LaunchedEffect(readerViewModel) {
                     readerViewModel.uiEvents.collect { event ->
@@ -85,18 +111,16 @@ class MainActivity : ComponentActivity() {
                     containerColor = MaterialTheme.colorScheme.background,
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                     bottomBar = {
-                        NavigationBar {
-                            NavigationBarItem(
-                                selected = selectedTab == TAB_TASKS,
-                                onClick = { selectedTab = TAB_TASKS },
-                                icon = { Icon(Icons.Outlined.Task, contentDescription = null) },
-                                label = { Text("Задания") },
-                            )
-                            NavigationBarItem(
-                                selected = selectedTab == TAB_PROFILE,
-                                onClick = { selectedTab = TAB_PROFILE },
-                                icon = { Icon(Icons.Outlined.Person, contentDescription = null) },
-                                label = { Text("Профиль") },
+                        AnimatedVisibility(
+                            visible = !imeVisible,
+                            enter = slideInVertically { it } + fadeIn(),
+                            exit = slideOutVertically { it } + fadeOut(),
+                        ) {
+                            FloatingNavBar(
+                                tabs = navTabs,
+                                selectedTab = selectedTab,
+                                onTabSelected = { selectedTab = it },
+                                pushedDown = feedScrolling && selectedTab == TAB_TASKS,
                             )
                         }
                     },
@@ -106,17 +130,34 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(innerPadding),
                     ) {
-                        stateHolder.SaveableStateProvider(key = "reader") {
-                            if (selectedTab == TAB_TASKS) {
-                                TaskReaderScreen(
-                                    viewModel = readerViewModel,
-                                    onOpenSettings = { showSettings = true },
-                                )
-                            }
-                        }
-                        stateHolder.SaveableStateProvider(key = "profile") {
-                            if (selectedTab == TAB_PROFILE) {
-                                ProfileScreen(viewModel = profileViewModel)
+                        // Плавная смена вкладок: сдвиг в сторону перехода + затухание.
+                        // SaveableStateProvider по-прежнему хранит состояние каждой
+                        // вкладки (позицию pager'а, введённый ответ) между переключениями.
+                        AnimatedContent(
+                            targetState = selectedTab,
+                            transitionSpec = {
+                                if (targetState > initialState) {
+                                    (slideInHorizontally { it / 4 } + fadeIn()) togetherWith
+                                        (slideOutHorizontally { -it / 4 } + fadeOut())
+                                } else {
+                                    (slideInHorizontally { -it / 4 } + fadeIn()) togetherWith
+                                        (slideOutHorizontally { it / 4 } + fadeOut())
+                                }
+                            },
+                            label = "tabs",
+                        ) { tab ->
+                            val saveableKey = if (tab == TAB_TASKS) "reader" else "profile"
+                            stateHolder.SaveableStateProvider(key = saveableKey) {
+                                if (tab == TAB_TASKS) {
+                                    TaskReaderScreen(
+                                        viewModel = readerViewModel,
+                                        settings = settings,
+                                        onFeedScrollChanged = { feedScrolling = it },
+                                        onOpenSettings = { showSettings = true },
+                                    )
+                                } else {
+                                    ProfileScreen(viewModel = profileViewModel)
+                                }
                             }
                         }
                     }

@@ -48,6 +48,10 @@ class DataStoreStatsRepository(context: Context) : StatsRepository {
             prefs[Solved] = updated.solvedTaskIds
             prefs[Streak] = updated.streakDays
             prefs[BestStreak] = updated.bestStreakDays
+            // Дневная активность: set строк «epochDay:count».
+            prefs[Activity] = updated.activity.entries
+                .map { "${it.key}:${it.value}" }
+                .toSet()
             val day = updated.lastActiveDay
             if (day != null) prefs[LastActiveDay] = day else prefs.remove(LastActiveDay)
         }
@@ -64,6 +68,12 @@ class DataStoreStatsRepository(context: Context) : StatsRepository {
         streakDays = prefs[Streak] ?: 0,
         bestStreakDays = prefs[BestStreak] ?: 0,
         lastActiveDay = prefs[LastActiveDay],
+        activity = prefs[Activity]?.mapNotNull { entry ->
+            val parts = entry.split(":")
+            val day = parts.getOrNull(0)?.toLongOrNull()
+            val count = parts.getOrNull(1)?.toIntOrNull()
+            if (day != null && count != null) day to count else null
+        }?.toMap().orEmpty(),
     )
 
     private companion object {
@@ -73,5 +83,6 @@ class DataStoreStatsRepository(context: Context) : StatsRepository {
         val Streak = intPreferencesKey("streak")
         val BestStreak = intPreferencesKey("best_streak")
         val LastActiveDay = longPreferencesKey("last_active_day")
+        val Activity = stringSetPreferencesKey("activity")
     }
 }

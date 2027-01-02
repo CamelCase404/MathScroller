@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.mathscroller.domain.model.StudyStats
+import java.time.LocalDate
 
 /**
  * Экран профиля: аватар с инициалом, имя и статистика занятий.
@@ -59,7 +60,7 @@ fun ProfileScreen(
     var showNameDialog by remember { mutableStateOf(false) }
 
     val total = topics.sumOf { it.total }
-    val solvedFraction = if (total == 0) 0f else stats.solvedTaskIds.size.toFloat() / total
+    val todayEpochDay = remember { LocalDate.now().toEpochDay() }
 
     Column(
         modifier = modifier
@@ -77,9 +78,11 @@ fun ProfileScreen(
 
         StatsCard(
             stats = stats,
-            solvedFraction = solvedFraction,
             total = total,
+            todayEpochDay = todayEpochDay,
         )
+
+        AnalyticsCard(stats = stats)
 
         if (topics.isNotEmpty()) {
             TopicsCard(topics)
@@ -187,12 +190,12 @@ private fun Avatar(name: String) {
     }
 }
 
-/** Карточка прогресса: решено/всего, точность и плитки счётчиков. */
+/** Карточка прогресса: кольцо «сегодня», серия и плитки верных/ошибок. */
 @Composable
 private fun StatsCard(
     stats: StudyStats,
-    solvedFraction: Float,
     total: Int,
+    todayEpochDay: Long,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val shapes = MaterialTheme.shapes
@@ -209,31 +212,63 @@ private fun StatsCard(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "Решено ${stats.solvedTaskIds.size} из $total",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colorScheme.onSurface,
+                TodayRing(
+                    solvedToday = stats.activity[todayEpochDay] ?: 0,
+                    modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = "Точность ${stats.accuracyPercent}%",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colorScheme.primary,
+                StreakPulse(
+                    streakDays = stats.streakDays,
+                    bestStreakDays = stats.bestStreakDays,
+                    modifier = Modifier.weight(1f),
                 )
             }
-            LinearProgressIndicator(
-                progress = { solvedFraction },
-                modifier = Modifier.fillMaxWidth(),
-                color = colorScheme.primary,
+            Text(
+                text = "Всего решено ${stats.solvedTaskIds.size} из $total",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatTile("Верных", stats.correct.toString(), Modifier.weight(1f))
                 StatTile("Ошибок", (stats.checks - stats.correct).toString(), Modifier.weight(1f))
-                StatTile("Стрик", "${stats.streakDays} дн.", Modifier.weight(1f))
-                StatTile("Рекорд", "${stats.bestStreakDays} дн.", Modifier.weight(1f))
             }
+        }
+    }
+}
+
+/** Карточка аналитики: шкала точности и активность за неделю. */
+@Composable
+private fun AnalyticsCard(
+    stats: StudyStats,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val shapes = MaterialTheme.shapes
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = shapes.extraLarge,
+        color = colorScheme.surfaceVariant,
+        shadowElevation = 0.dp,
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = "Аналитика",
+                style = MaterialTheme.typography.labelLarge,
+                color = colorScheme.onSurfaceVariant,
+            )
+            AccuracyGauge(
+                percent = stats.accuracyPercent,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            WeekBars(
+                activity = stats.activity,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

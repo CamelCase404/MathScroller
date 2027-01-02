@@ -14,6 +14,8 @@ data class StudyStats(
     val bestStreakDays: Int = 0,
     /** День последней активности в epoch day (для расчёта стрика). */
     val lastActiveDay: Long? = null,
+    /** День (epoch day) → число верных ответов в тот день: кольцо «сегодня» и столбики недели. */
+    val activity: Map<Long, Int> = emptyMap(),
 ) {
     val accuracyPercent: Int
         get() = if (checks == 0) 0 else correct * 100 / checks
@@ -40,6 +42,9 @@ fun applyCheck(stats: StudyStats, taskId: String, correct: Boolean, todayEpochDa
         todayEpochDay - 1 -> stats.streakDays + 1
         else -> 1
     }
+    // Дневная активность растёт только от верных ответов (правило стрика).
+    val activity = stats.activity +
+        (todayEpochDay to (stats.activity[todayEpochDay] ?: 0) + 1)
     return stats.copy(
         checks = checks,
         correct = correctCount,
@@ -47,5 +52,6 @@ fun applyCheck(stats: StudyStats, taskId: String, correct: Boolean, todayEpochDa
         streakDays = streak,
         bestStreakDays = maxOf(stats.bestStreakDays, streak),
         lastActiveDay = todayEpochDay,
+        activity = activity,
     )
 }

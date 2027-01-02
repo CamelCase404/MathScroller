@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerSnapDistance
@@ -27,11 +28,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.distinctUntilChanged
+import ru.mathscroller.ui.settings.AppSettings
+import kotlin.math.abs
 
 /**
  * Экран-листалка заданий. Внешний Scaffold (нижняя навигация и Snackbar) живёт
@@ -40,6 +47,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun TaskReaderScreen(
     viewModel: TaskReaderViewModel,
+    settings: AppSettings,
+    onFeedScrollChanged: (Boolean) -> Unit = {},
     onOpenSettings: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -48,7 +57,21 @@ fun TaskReaderScreen(
         (uiState as? ReaderUiState.Content)?.cards?.size ?: 0
     })
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // Состояние прокрутки ленты — для плавающего нижнего бара (режим фокуса).
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.isScrollInProgress }
+            .distinctUntilChanged()
+            .collect(onFeedScrollChanged)
+    }
+
+    // imePadding: с открытой клавиатурой контент поднимается над ней
+    // (анимация синхронна с клавиатурой). На API < 35 работает adjustResize
+    // из манифеста — инсет клавиатуры тогда равен нулю, двойного отступа нет.
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding(),
+    ) {
         when (val state = uiState) {
             ReaderUiState.Loading -> LoadingContent()
 
@@ -61,6 +84,7 @@ fun TaskReaderScreen(
                 ReaderPager(
                     cards = state.cards,
                     pagerState = pagerState,
+                    settings = settings,
                     onEvent = viewModel::onEvent,
                 )
                 TopOverlay(
@@ -81,6 +105,7 @@ fun TaskReaderScreen(
 private fun ReaderPager(
     cards: List<TaskCardUi>,
     pagerState: PagerState,
+    settings: AppSettings,
     onEvent: (ReaderEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -92,9 +117,21 @@ private fun ReaderPager(
         contentPadding = PaddingValues(top = 56.dp, bottom = 16.dp),
         beyondViewportPageCount = 1,
     ) { page ->
+        // Расстояние от текущей страницы: 0 — текущая, ±1 — соседняя (с дробной
+        // частью жеста). Соседние карточки уменьшаются и тускнеют — глубина
+        // в стиле TikTok. Чтение pagerState перерисовывает только контент.
+        val pageOffset = pagerState.currentPage - page + pagerState.currentPageOffsetFraction
+        val distance = abs(pageOffset).coerceAtMost(1f)
         TaskCard(
             card = cards[page],
+            settings = settings,
             onEvent = onEvent,
+            modifier = Modifier.graphicsLayer {
+                val scale = 1f - 0.06f * distance
+                scaleX = scale
+                scaleY = scale
+                alpha = 1f - 0.35f * distance
+            },
         )
     }
 }
